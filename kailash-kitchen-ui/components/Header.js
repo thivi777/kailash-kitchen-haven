@@ -56,9 +56,9 @@ export default function Header() {
               </svg>
               <span className="logo-text">
                 <span>
-                  <span className="logo-title">KAILASH</span>
+                  <span className="logo-title">KAILASH - HOMEMADE PRODUCTS</span>
                 </span>
-                <span className="logo-tagline">HOMEMADE PRODUCTS</span>
+                <span className="logo-tagline">Pure Taste... Healthy Life!</span>
               </span>
             </Link>
           </div>
@@ -188,9 +188,9 @@ export default function Header() {
               <span className="logo" style={{ fontSize: 17 }}>
                 <span className="logo-text">
                   <span>
-                    <span className="logo-title">KAILASH</span>
+                    <span className="logo-title">KAILASH - HOMEMADE PRODUCTS</span>
                   </span>
-                    <span className="logo-tagline">HOMEMADE PRODUCTS</span>
+                    <span className="logo-tagline">Pure Taste... Healthy Life!</span>
                 </span>
               </span>
               <button

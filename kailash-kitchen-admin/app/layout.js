@@ -13,7 +13,7 @@ const body = DM_Sans({
 });
 
 export const metadata = {
-  title: 'Admin Portal | KAILASH | HOMEMADE PRODUCTS',
+  title: 'Admin Portal - KAILASH - HOMEMADE PRODUCTS',
   description:
     'Manage authentic powder products, live customer orders, WhatsApp alerts, and store diagnostics.',
 };
