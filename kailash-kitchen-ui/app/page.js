@@ -39,7 +39,7 @@ export default function Home() {
         />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-content">
-          <span className="hero-eyebrow">PREMIUM QUALITY SPICES</span>
+          <span className="hero-eyebrow">SWEETS • PICKLES • POWDERS • COFFEE • SPICES</span>
           <h1 className="hero-title">
             Authentic Spices <br />
             for a <span className="gold">Richer,</span> <br />

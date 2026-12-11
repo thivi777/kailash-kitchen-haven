@@ -1,6 +1,6 @@
 # Kailash Kitchen — Backend API
 
-Express REST API powering **Kailash Kitchen – Authentic Powder Products**, with JSON file persistence in `data/store.json`.
+Express REST API powering **KAILASH HOMEMADE PRODUCTS**, with JSON file persistence in `data/store.json`.
 
 ## Run
 ```bash

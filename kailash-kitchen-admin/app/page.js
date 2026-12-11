@@ -249,8 +249,8 @@ export default function AdminDashboard() {
         <div className="card" style={{ padding: 28 }}>
           <div className="logo-pill" style={{ border: '1px solid var(--line)', marginBottom: 16 }}>
             <span>
-              KAILASH - HOMEMADE
-              <small>FOODS &amp; POWDERS</small>
+              KAILASH
+              <small>HOMEMADE PRODUCTS</small>
             </span>
             <small>Private Owner &amp; Staff Portal</small>
           </div>
@@ -302,8 +302,8 @@ export default function AdminDashboard() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <div className="logo-pill">
             <span>
-              KAILASH - HOMEMADE
-              <small>FOODS &amp; POWDERS</small>
+              KAILASH
+              <small>HOMEMADE PRODUCTS</small>
             </span>
             <small>Admin Portal</small>
           </div>

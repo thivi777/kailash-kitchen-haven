@@ -16,9 +16,9 @@ const body = DM_Sans({
 });
 
 export const metadata = {
-  title: 'KAILASH - HOMEMADE FOODS & POWDERS',
+  title: 'KAILASH | HOMEMADE PRODUCTS',
   description:
-    'KAILASH - HOMEMADE FOODS & POWDERS | Pure Taste... Healthy Life! Coffee powders, masala powders, vadouvan and pickles.',
+    'KAILASH HOMEMADE PRODUCTS | Pure Taste... Healthy Life! Sweets, pickles, powders, coffee and spices.',
 };
 
 export default function RootLayout({ children }) {
@@ -44,9 +44,9 @@ export default function RootLayout({ children }) {
                     </svg>
                     <span className="logo-text">
                       <span>
-                        <span className="logo-title">KAILASH - HOMEMADE</span>
+                        <span className="logo-title">KAILASH</span>
                       </span>
-                      <span className="logo-tagline">FOODS &amp; POWDERS</span>
+                      <span className="logo-tagline">HOMEMADE PRODUCTS</span>
                     </span>
                   </Link>
                   <p
@@ -58,8 +58,8 @@ export default function RootLayout({ children }) {
                       lineHeight: 1.6,
                     }}
                   >
-                    KAILASH – Homemade foods and powders, including coffee powders,
-                    masala powders, vadouvan and pickles. Pure Taste... Healthy Life!
+                    KAILASH HOMEMADE PRODUCTS. Pure Taste... Healthy Life!
+                    Sweets, pickles, powders, coffee and spices.
                   </p>
                 </div>
 
@@ -126,7 +126,7 @@ export default function RootLayout({ children }) {
                   color: 'var(--text-light-muted)',
                 }}
               >
-                <span>© {new Date().getFullYear()} KAILASH - HOMEMADE FOODS &amp; POWDERS</span>
+                <span>© {new Date().getFullYear()} KAILASH | HOMEMADE PRODUCTS</span>
                 <span>Pure Taste... Healthy Life!</span>
               </div>
             </div>

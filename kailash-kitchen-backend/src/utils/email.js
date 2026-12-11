@@ -77,7 +77,7 @@ export async function sendOrderConfirmationEmail(order) {
     <!-- Header -->
     <div style="background:#2D0C0A;padding:28px 32px;">
       <h1 style="margin:0;color:#F5EFE6;font-size:22px;">KAILASH</h1>
-      <p style="margin:4px 0 0;color:#C8A882;font-size:13px;">HOMEMADE FOODS &amp; POWDERS – Pure Taste... Healthy Life!</p>
+      <p style="margin:4px 0 0;color:#C8A882;font-size:13px;">HOMEMADE PRODUCTS – Pure Taste... Healthy Life!<br/>Sweets • Pickles • Powders • Coffee • Spices</p>
     </div>
     <!-- Body -->
     <div style="padding:32px;">

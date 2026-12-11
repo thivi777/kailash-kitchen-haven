@@ -1,4 +1,4 @@
-# KAILASH HOMEMADE FOODS & POWDERS
+# KAILASH | HOMEMADE PRODUCTS
 
     npm install
     npm run dev      # open http://localhost:3005
