@@ -1,3 +1,6 @@
+ 'use client';
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import BestSellersGrid from '@/components/BestSellersGrid';
 import Newsletter from '@/components/Newsletter';
@@ -27,17 +30,61 @@ const TRUST_STRIP = [
   ],
 ];
 
+const HERO_SLIDES = [
+  '/images/hero-pickles.jpg',
+  '/images/hero-powder.jpg',
+  '/images/hero-coffee.jpg',
+  '/images/hero-curry.jpg',
+  '/images/hero-spices.jpg',
+  '/images/hero-turmeric.jpg',
+];
+
 export default function Home() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [carouselPaused, setCarouselPaused] = useState(false);
+
+  useEffect(() => {
+    if (carouselPaused) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [carouselPaused]);
+
   return (
     <>
       {/* 1. Dark Mahogany Hero */}
       <section className="hero-dark">
-        <div
-          className="hero-bg"
-          style={{ backgroundImage: 'url(/images/hero-turmeric.jpg)' }}
-          aria-hidden="true"
-        />
+        <div className="hero-slides" aria-hidden="true">
+          {HERO_SLIDES.map((image, index) => (
+            <div
+              key={image}
+              className={`hero-bg${index === activeSlide ? ' active' : ''}`}
+              style={{ backgroundImage: `url(${image})` }}
+            />
+          ))}
+        </div>
         <div className="hero-scrim" aria-hidden="true" />
+        <div className="hero-carousel-controls" aria-label="Hero image carousel">
+          <button
+            type="button"
+            className="hero-carousel-pause"
+            onClick={() => setCarouselPaused((paused) => !paused)}
+            aria-label={carouselPaused ? 'Play hero carousel' : 'Pause hero carousel'}
+          >
+            {carouselPaused ? '▶' : 'Ⅱ'}
+          </button>
+          {HERO_SLIDES.map((image, index) => (
+            <button
+              key={image}
+              type="button"
+              className={`hero-carousel-dot${index === activeSlide ? ' active' : ''}`}
+              onClick={() => setActiveSlide(index)}
+              aria-label={`Show hero image ${index + 1}`}
+              aria-current={index === activeSlide ? 'true' : undefined}
+            />
+          ))}
+        </div>
         <div className="hero-content">
           <span className="hero-eyebrow">SWEETS • PICKLES • POWDERS • COFFEE • SPICES</span>
           <h1 className="hero-title">

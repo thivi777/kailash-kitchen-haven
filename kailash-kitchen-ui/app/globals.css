@@ -224,12 +224,25 @@ button, input, select {
   align-items: center;
 }
 
+.hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
 .hero-bg {
   position: absolute;
   inset: 0;
   background-size: cover;
   background-position: right center;
-  z-index: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.2s ease, transform 6s ease;
+}
+
+.hero-bg.active {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .hero-scrim {
@@ -243,6 +256,49 @@ button, input, select {
     rgba(36, 8, 8, 0.14) 100%
   );
   z-index: 1;
+}
+
+.hero-carousel-controls {
+  position: absolute;
+  z-index: 3;
+  right: clamp(16px, 4vw, 48px);
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-carousel-dot,
+.hero-carousel-pause {
+  border: 1px solid rgba(251, 247, 240, 0.7);
+  color: var(--text-light);
+  background: rgba(36, 8, 8, 0.55);
+  cursor: pointer;
+}
+
+.hero-carousel-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.hero-carousel-dot.active {
+  width: 26px;
+  border-radius: 999px;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.hero-carousel-pause {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-right: 4px;
+  font-size: 12px;
 }
 
 .hero-content {
