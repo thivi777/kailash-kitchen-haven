@@ -1,6 +1,6 @@
  'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import BestSellersGrid from '@/components/BestSellersGrid';
 import Newsletter from '@/components/Newsletter';
@@ -42,6 +42,8 @@ const HERO_SLIDES = [
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [carouselPaused, setCarouselPaused] = useState(false);
+  const wheelLocked = useRef(false);
+  const touchStartX = useRef(null);
 
   useEffect(() => {
     if (carouselPaused) return undefined;
@@ -51,20 +53,68 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, [carouselPaused]);
 
+  const goToPreviousSlide = () => {
+    setActiveSlide((current) =>
+      current === 0 ? HERO_SLIDES.length - 1 : current - 1
+    );
+  };
+
+  const goToNextSlide = () => {
+    setActiveSlide((current) => (current + 1) % HERO_SLIDES.length);
+  };
+
+  const handleHeroWheel = (event) => {
+    if (wheelLocked.current || Math.abs(event.deltaY) < 20) return;
+    wheelLocked.current = true;
+    if (event.deltaY > 0) goToNextSlide();
+    else goToPreviousSlide();
+    window.setTimeout(() => {
+      wheelLocked.current = false;
+    }, 900);
+  };
+
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event) => {
+    if (touchStartX.current === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
+    const distance = touchStartX.current - endX;
+    if (Math.abs(distance) > 45) {
+      if (distance > 0) goToNextSlide();
+      else goToPreviousSlide();
+    }
+    touchStartX.current = null;
+  };
+
   return (
     <>
       {/* 1. Dark Mahogany Hero */}
-      <section className="hero-dark">
+      <section
+        className="hero-dark"
+        onWheel={handleHeroWheel}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <div className="hero-slides" aria-hidden="true">
           {HERO_SLIDES.map((image, index) => (
             <div
               key={image}
               className={`hero-bg${index === activeSlide ? ' active' : ''}`}
-              style={{ backgroundImage: `url(${image})` }}
+              style={{
+                backgroundImage: `url(${image})`,
+                transform: `translateX(${(index - activeSlide) * 100}%)`,
+              }}
             />
           ))}
         </div>
         <div className="hero-scrim" aria-hidden="true" />
+        <div
+          key={activeSlide}
+          className={`hero-carousel-progress${carouselPaused ? ' paused' : ''}`}
+          aria-hidden="true"
+        />
         <div className="hero-carousel-controls" aria-label="Hero image carousel">
           <button
             type="button"
