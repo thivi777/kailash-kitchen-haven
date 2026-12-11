@@ -1,0 +1,17 @@
+{
+  "name": "kailash-kitchen-haven",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kailash Kitchen – Authentic Powder Products (Monorepo: Storefront UI + Admin Portal + Express/MongoDB Backend)",
+  "scripts": {
+    "install:all": "npm --prefix kailash-kitchen-backend install && npm --prefix kailash-kitchen-ui install && npm --prefix kailash-kitchen-admin install",
+    "dev:backend": "npm --prefix kailash-kitchen-backend run dev",
+    "dev:ui": "npm --prefix kailash-kitchen-ui run dev -- -p 3005",
+    "dev:admin": "npm --prefix kailash-kitchen-admin run dev",
+    "start:backend": "npm --prefix kailash-kitchen-backend start",
+    "start:ui": "npm --prefix kailash-kitchen-ui start -- -p 3005",
+    "start:admin": "npm --prefix kailash-kitchen-admin start",
+    "build": "npm --prefix kailash-kitchen-ui run build && npm --prefix kailash-kitchen-admin run build",
+    "check": "npm --prefix kailash-kitchen-backend run check && npm run build"
+  }
+}

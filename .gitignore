@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js build output
+**/.next/
+**/out/
+
+# Environment files
+.env
+**/.env.local
+**/.env.*.local
+
+# Runtime data & logs
+kailash-kitchen-backend/data/store.json
+kailash-kitchen-backend/data/errors.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
