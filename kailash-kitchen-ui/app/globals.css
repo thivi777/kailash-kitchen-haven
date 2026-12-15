@@ -125,6 +125,28 @@ button, input, select {
   flex-direction: column;
 }
 
+.brand-logo-mark {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.logo-drawer {
+  gap: 5px;
+  padding: 4px 8px;
+}
+
+.logo-drawer .brand-logo-mark {
+  width: 34px;
+  height: 34px;
+}
+
+.logo-drawer .logo-title {
+  font-size: 12px;
+}
+
 .logo-title {
   color: #2B1B14;
 }
@@ -268,10 +290,6 @@ button, input, select {
   animation: hero-progress 5s linear infinite;
 }
 
-.hero-carousel-progress.paused::after {
-  animation-play-state: paused;
-}
-
 @keyframes hero-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -300,49 +318,6 @@ button, input, select {
   z-index: 1;
 }
 
-.hero-carousel-controls {
-  position: absolute;
-  z-index: 3;
-  right: clamp(16px, 4vw, 48px);
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.hero-carousel-dot,
-.hero-carousel-pause {
-  border: 1px solid rgba(251, 247, 240, 0.7);
-  color: var(--text-light);
-  background: rgba(36, 8, 8, 0.55);
-  cursor: pointer;
-}
-
-.hero-carousel-dot {
-  width: 9px;
-  height: 9px;
-  padding: 0;
-  border-radius: 50%;
-  transition: width 0.25s ease, background 0.25s ease;
-}
-
-.hero-carousel-dot.active {
-  width: 26px;
-  border-radius: 999px;
-  background: var(--gold);
-  border-color: var(--gold);
-}
-
-.hero-carousel-pause {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  margin-right: 4px;
-  font-size: 12px;
-}
-
 .hero-content {
   position: relative;
   z-index: 2;
@@ -350,6 +325,13 @@ button, input, select {
   width: 100%;
   margin: 0 auto;
   padding: 64px clamp(16px, 4vw, 48px) 52px;
+}
+
+.hero-brand-logo {
+  display: block;
+  width: clamp(112px, 13vw, 156px);
+  height: auto;
+  margin: 0 0 16px;
 }
 
 .hero-eyebrow {
@@ -1493,6 +1475,9 @@ main {
   .nav-links {
     display: none;
   }
+  .nav-icons > .btn-gold {
+    display: none;
+  }
   .menu-btn {
     display: inline-flex;
   }
@@ -1521,6 +1506,14 @@ main {
 }
 
 @media (max-width: 560px) {
+  .brand-logo-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .logo-drawer .brand-logo-mark {
+    width: 34px;
+    height: 34px;
+  }
   .collection-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

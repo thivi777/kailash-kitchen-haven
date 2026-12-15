@@ -41,17 +41,15 @@ const HERO_SLIDES = [
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [carouselPaused, setCarouselPaused] = useState(false);
   const wheelLocked = useRef(false);
   const touchStartX = useRef(null);
 
   useEffect(() => {
-    if (carouselPaused) return undefined;
     const timer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % HERO_SLIDES.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [carouselPaused]);
+  }, []);
 
   const goToPreviousSlide = () => {
     setActiveSlide((current) =>
@@ -112,30 +110,15 @@ export default function Home() {
         <div className="hero-scrim" aria-hidden="true" />
         <div
           key={activeSlide}
-          className={`hero-carousel-progress${carouselPaused ? ' paused' : ''}`}
+          className="hero-carousel-progress"
           aria-hidden="true"
         />
-        <div className="hero-carousel-controls" aria-label="Hero image carousel">
-          <button
-            type="button"
-            className="hero-carousel-pause"
-            onClick={() => setCarouselPaused((paused) => !paused)}
-            aria-label={carouselPaused ? 'Play hero carousel' : 'Pause hero carousel'}
-          >
-            {carouselPaused ? '▶' : 'Ⅱ'}
-          </button>
-          {HERO_SLIDES.map((image, index) => (
-            <button
-              key={image}
-              type="button"
-              className={`hero-carousel-dot${index === activeSlide ? ' active' : ''}`}
-              onClick={() => setActiveSlide(index)}
-              aria-label={`Show hero image ${index + 1}`}
-              aria-current={index === activeSlide ? 'true' : undefined}
-            />
-          ))}
-        </div>
         <div className="hero-content">
+          <img
+            className="hero-brand-logo"
+            src="/images/Gemini_Generated_Image_f9cf28f9cf28f9cf.png"
+            alt="KAILASH - HOMEMADE PRODUCTS"
+          />
           <span className="hero-eyebrow">SWEETS • PICKLES • POWDERS • COFFEE • SPICES</span>
           <h1 className="hero-title">
             Authentic Spices <br />
