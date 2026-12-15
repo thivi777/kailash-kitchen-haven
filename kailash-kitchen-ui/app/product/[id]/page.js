@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import AddToCart from '@/components/AddToCart';
+import WhatsAppInquiry from '@/components/WhatsAppInquiry';
 import ProductCard from '@/components/ProductCard';
 import Heat from '@/components/Heat';
 import SpiceArt from '@/components/SpiceArt';
@@ -71,7 +71,7 @@ export default async function Product({ params }) {
               {p.description}
             </p>
 
-            <AddToCart p={p} />
+            <WhatsAppInquiry p={p} />
 
             <div className="accordion-list">
               <details className="accordion-item" open>

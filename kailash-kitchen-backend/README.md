@@ -35,7 +35,8 @@ The approved template must have four body parameters, in this order: customer na
 
 ## Production setup
 
-- Configure `MONGODB_URI`, `ADMIN_OWNER_USER`, `ADMIN_OWNER_PASS`, `ADMIN_TOKEN_SECRET`, and `CORS_ORIGINS` in the hosting provider. Production startup fails if any are missing, the password is shorter than 12 characters, the token secret is shorter than 32 characters, or CORS includes localhost.
+- Configure `MONGODB_URI`, `MONGODB_DB=kailash_Homade_Product_app`, `ADMIN_OWNER_USER`, `ADMIN_OWNER_PASS`, `ADMIN_TOKEN_SECRET`, and `CORS_ORIGINS` in the hosting provider. Production startup fails if any are missing, the password is shorter than 12 characters, the token secret is shorter than 32 characters, or CORS includes localhost.
+- To preserve existing Atlas data while changing the database name, first give the migration account read/write access to both `kailash_kitchen_haven` and `kailash_Homade_Product_app`, set `MONGODB_SOURCE_DB` and `MONGODB_TARGET_DB`, then run `npm run migrate:mongodb` from this backend folder. The script copies documents and indexes, verifies document counts, and never modifies the source. It stops if the target already contains collections.
 - Use a unique owner password and a randomly generated token secret. If this API was previously run with the built-in development owner credentials, rotate the owner password before accepting real orders.
 - MongoDB is required in production. A configured but unavailable database returns an error instead of silently switching to container-local JSON storage.
 - Set `CORS_ORIGINS` to the exact HTTPS origins of the storefront and admin portal. Do not copy the localhost example into production.

@@ -29,7 +29,7 @@ export default function ShopCatalog({ products: initialProducts, initialCat = ''
         }
       })
       .catch(() => {
-        if (active) setCatalogError('Current product prices are unavailable. Checkout will remain disabled until prices load.');
+        if (active) setCatalogError('Could not refresh product availability. Contact us on WhatsApp to confirm stock.');
       });
     return () => {
       active = false;
@@ -50,11 +50,7 @@ export default function ShopCatalog({ products: initialProducts, initialCat = ''
       return true;
     });
 
-    if (sort === 'price-asc') {
-      list = [...list].sort((a, b) => a.price - b.price);
-    } else if (sort === 'price-desc') {
-      list = [...list].sort((a, b) => b.price - a.price);
-    } else if (sort === 'rating') {
+    if (sort === 'rating') {
       list = [...list].sort((a, b) => b.rating - a.rating);
     }
     return list;
@@ -111,8 +107,6 @@ export default function ShopCatalog({ products: initialProducts, initialCat = ''
               aria-label="Sort spices"
             >
               <option value="featured">Best Selling</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
               <option value="rating">Top Rated</option>
             </select>
           </label>

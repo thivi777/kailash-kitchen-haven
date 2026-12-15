@@ -8,9 +8,9 @@ Deploy all three services to make your site live on the internet.
 
 | Service | Host | URL |
 |---|---|---|
-| **Backend API** | Railway | `https://kkh-api.railway.app` (example) |
-| **Storefront UI** | Vercel | `https://kailash-kitchen-haven.vercel.app` |
-| **Admin Portal** | Vercel | `https://admin.kailash-kitchen-haven.vercel.app` |
+| **Backend API** | Railway | `https://kailash-homade-product-app-api.railway.app` (example) |
+| **Storefront UI** | Vercel | `https://kailash-homade-product-app.vercel.app` |
+| **Admin Portal** | Vercel | `https://kailash-homade-product-app-admin.vercel.app` |
 
 ---
 
@@ -30,7 +30,7 @@ Railway runs your Node.js API using the Dockerfile.
 PORT=4001
 CORS_ORIGINS=https://your-storefront.vercel.app,https://your-admin.vercel.app
 MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net
-MONGODB_DB=kailash_kitchen_haven
+MONGODB_DB=kailash_Homade_Product_app
 ADMIN_OWNER_USER=owner
 ADMIN_OWNER_PASS=YourStrongPassword@2026!
 ADMIN_TOKEN_SECRET=your-random-secret-at-least-32-characters-long
@@ -54,7 +54,9 @@ WHATSAPP_TEMPLATE_NAME=order_confirmation
 WHATSAPP_GRAPH_API_VERSION=v23.0
 ```
 
-6. Click **Deploy**. Once done, Railway gives you a URL like `https://kkh-api-production.up.railway.app`.
+Before switching production to the new database name, run the documented MongoDB migration from `kailash-kitchen-backend` with credentials that can read the source and write the target. Keep the existing database unchanged until the migration reports successful verification.
+
+6. Click **Deploy**. Once done, Railway gives you a URL like `https://kailash-homade-product-app-api-production.up.railway.app`.
 7. Test it: open `https://your-railway-url.railway.app/api/health` — it should return `{"ok":true}`.
 
 ---
@@ -66,6 +68,7 @@ WHATSAPP_GRAPH_API_VERSION=v23.0
 3. Framework: **Next.js** (auto-detected).
 4. Add Environment Variables:
    - `NEXT_PUBLIC_API_URL` = `https://your-railway-url.railway.app`
+   - If using the Vercel secret references in `vercel.json`, create `kailash_homade_product_app_api_url` with the same API URL.
 5. Click **Deploy**.
 6. Your storefront will be live at `https://your-project.vercel.app`.
 
@@ -77,6 +80,7 @@ WHATSAPP_GRAPH_API_VERSION=v23.0
 2. Add Environment Variables:
    - `NEXT_PUBLIC_API_URL` = `https://your-railway-url.railway.app`
    - `NEXT_PUBLIC_STOREFRONT_URL` = `https://your-storefront.vercel.app`
+   - If using the Vercel secret references in `vercel.json`, create `kailash_homade_product_app_api_url` and `kailash_homade_product_app_storefront_url` with those URLs.
 3. Click **Deploy**.
 
 ---

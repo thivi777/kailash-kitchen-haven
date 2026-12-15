@@ -2,6 +2,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { DELIVERY_ZONES, FREE_DELIVERY_THRESHOLD, PRODUCTS, SIZES, unitPrice } from '@/lib/data';
 import { fetchProducts } from '@/lib/api';
+import { DEFAULT_WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
 const CartContext = createContext(null);
 export const useCart = () => useContext(CartContext);
@@ -11,6 +12,7 @@ export default function CartProvider({ children }) {
   const [products, setProducts] = useState(PRODUCTS);
   const [deliveryZones, setDeliveryZones] = useState(DELIVERY_ZONES);
   const [freeDeliveryThreshold, setFreeDeliveryThreshold] = useState(FREE_DELIVERY_THRESHOLD);
+  const [whatsappNumber, setWhatsappNumber] = useState(DEFAULT_WHATSAPP_NUMBER);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [catalogError, setCatalogError] = useState('');
   const [ready, setReady] = useState(false);
@@ -25,12 +27,15 @@ export default function CartProvider({ children }) {
         if (Array.isArray(data.deliveryZones) && data.deliveryZones.length) {
           setDeliveryZones(data.deliveryZones);
         }
+        if (typeof data.whatsappNumber === 'string' && data.whatsappNumber.trim()) {
+          setWhatsappNumber(data.whatsappNumber);
+        }
         if (Number.isFinite(data.freeDeliveryThreshold)) {
           setFreeDeliveryThreshold(data.freeDeliveryThreshold);
         }
       })
       .catch((error) => {
-        if (active) setCatalogError(error.message || 'Unable to load current product prices.');
+        if (active) setCatalogError(error.message || 'Unable to refresh the product catalog.');
       })
       .finally(() => {
         if (active) setCatalogLoading(false);
@@ -126,6 +131,7 @@ export default function CartProvider({ children }) {
         findProduct: findLiveProduct,
         deliveryZones,
         freeDeliveryThreshold,
+        whatsappNumber,
         catalogLoading,
         catalogError,
         unavailableCount,

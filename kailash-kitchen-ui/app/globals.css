@@ -613,8 +613,7 @@ button, input, select {
   margin-top: auto;
   padding-top: 6px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: stretch;
   gap: 8px;
 }
 
@@ -634,39 +633,23 @@ button, input, select {
   color: var(--text-light);
 }
 
-.spice-price {
-  font-weight: 700;
-  font-size: 15.5px;
-  color: var(--text-light);
-  font-variant-numeric: tabular-nums;
-}
-
-.cart-square-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  border: 0;
-  background: var(--gold);
-  color: var(--mahogany);
+.spice-contact-btn {
+  flex: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 140ms ease, transform 120ms ease;
-}
-
-.cart-square-btn:hover {
-  background: var(--gold-hover);
-}
-
-.cart-square-btn:active {
-  transform: scale(0.94);
-}
-
-.cart-square-btn.done {
-  background: var(--cardamom);
+  border-radius: 8px;
+  padding: 7px 8px;
+  background: #1F6E43;
   color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.spice-contact-btn:hover {
+  background: #185735;
 }
 
 /* Light Variant Card (used on inner /shop page if desired or keep unified rich dark cards) */

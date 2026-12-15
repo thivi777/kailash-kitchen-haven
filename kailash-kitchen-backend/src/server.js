@@ -97,7 +97,7 @@ app.get('/', (req, res) => {
   }
   res.json({
     ok: true,
-    service: 'kailash-kitchen-backend',
+    service: 'kailash_Homade_Product_app',
     endpoints: ['/api/health', '/api/diagnostics', '/api/products', '/api/recipes', '/api/orders', '/api/admin/overview'],
   });
 });
@@ -107,7 +107,7 @@ app.get('/api/health', async (_req, res) => {
     await readStore();
     res.json({
       ok: true,
-      service: 'kailash-kitchen-backend',
+      service: 'kailash_Homade_Product_app',
       uptimeSeconds: Math.round(process.uptime()),
     });
   } catch {
@@ -121,7 +121,7 @@ app.get('/api/diagnostics', requireAdmin, async (_req, res, next) => {
     const logs = getLogs();
     res.json({
       status: check.ok ? 'healthy' : 'degraded',
-      service: 'kailash-kitchen-backend',
+      service: 'kailash_Homade_Product_app',
       port: PORT,
       nodeVersion: process.version,
       uptimeSeconds: Math.round(process.uptime()),

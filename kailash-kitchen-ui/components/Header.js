@@ -2,8 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useCart } from './CartProvider';
-import BasketDrawer from './BasketDrawer';
+import WhatsAppLink from './WhatsAppLink';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -15,7 +14,6 @@ const NAV_LINKS = [
 
 export default function Header() {
   const pathname = usePathname();
-  const { count, openDrawer } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -139,31 +137,13 @@ export default function Header() {
               </svg>
             </Link>
 
-            <button
-              type="button"
-              className="nav-icon-btn"
-              aria-label={`Open basket with ${count} items`}
-              onClick={openDrawer}
+            <WhatsAppLink
+              className="btn-gold"
+              style={{ padding: '9px 16px', fontSize: 13 }}
+              message="Hi KAILASH! Please share your current product prices and ordering details."
             >
-              <svg
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="9" cy="21" r="1" />
-                <circle cx="20" cy="21" r="1" />
-                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-              </svg>
-              <span className="cart-count-pill" aria-live="polite">
-                {count}
-              </span>
-            </button>
+              WhatsApp us
+            </WhatsAppLink>
           </div>
         </div>
       </header>
@@ -230,19 +210,17 @@ export default function Header() {
                   </Link>
                 );
               })}
-              <Link
-                href="/cart"
+              <WhatsAppLink
                 className="btn-gold"
                 style={{ marginTop: 12, width: '100%' }}
+                message="Hi KAILASH! Please share your current product prices and ordering details."
               >
-                View Basket ({count})
-              </Link>
+                Contact us on WhatsApp
+              </WhatsAppLink>
             </nav>
           </div>
         </div>
       )}
-
-      <BasketDrawer />
     </>
   );
 }

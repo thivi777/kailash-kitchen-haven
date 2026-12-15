@@ -17,7 +17,7 @@ const STORE_PATH = path.join(DATA_DIR, 'store.json');
 
 const DEFAULT_SETTINGS = {
   storeName: 'KAILASH',
-  whatsappNumber: '94772759952',
+  whatsappNumber: '94773031664',
   freeDeliveryThreshold: FREE_DELIVERY_THRESHOLD,
   deliveryZones: DELIVERY_ZONES,
 };
@@ -64,7 +64,7 @@ async function getMongoDb() {
   try {
     mongoClient = new MongoClient(uri, { serverSelectionTimeoutMS: 4000 });
     await mongoClient.connect();
-    const dbName = process.env.MONGODB_DB || 'kailash_kitchen_haven';
+    const dbName = process.env.MONGODB_DB || 'kailash_Homade_Product_app';
     mongoDb = mongoClient.db(dbName);
     mongoError = null;
 

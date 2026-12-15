@@ -219,8 +219,8 @@ kailash-kitchen-haven/
 - Password: `KKHaven@2026!`
 
 **MongoDB (`.env`):**
-- URI: `mongodb+srv://angelthivi9_db_user:qaqA8O558uh6PXJK@cluster0.8yifaws.mongodb.net`
-- DB: `kailash_kitchen_haven`
+- Set `MONGODB_URI` in your local `.env` or hosting-provider secret settings; never commit or share the URI.
+- DB: `kailash_Homade_Product_app` (migrate existing data using the backend migration instructions before switching).
 
 ⚠️ **Change these before deploying to production!**
 

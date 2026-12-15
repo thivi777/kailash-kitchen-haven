@@ -79,7 +79,7 @@ export default function RootLayout({ children }) {
                   <div className="footer-links">
                     <Link href="/orders">Track Order</Link>
                     <Link href="/about#process">FAQ</Link>
-                    <Link href="/cart">Shipping &amp; Delivery</Link>
+                    <Link href="/about#process">Shipping &amp; Delivery</Link>
                   </div>
                 </div>
 

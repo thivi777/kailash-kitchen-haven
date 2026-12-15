@@ -32,7 +32,9 @@ export async function runDiagnosticsCheck() {
       await fs.access(STORE_PATH, fs.constants.W_OK);
     }
     storeInfo = {
-      path: dbStatus.connected ? 'MongoDB Atlas (kailash_kitchen_haven)' : STORE_PATH,
+      path: dbStatus.connected
+        ? `MongoDB Atlas (${process.env.MONGODB_DB || 'kailash_Homade_Product_app'})`
+        : STORE_PATH,
       writable: true,
       ordersCount: store.orders.length,
       subscribersCount: store.subscribers.length,

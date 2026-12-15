@@ -2,16 +2,14 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import SpiceArt from './SpiceArt';
-import { useCart } from './CartProvider';
+import WhatsAppLink from './WhatsAppLink';
 import { fetchRecipes } from '@/lib/api';
-import { findProduct, fmt } from '@/lib/data';
+import { findProduct } from '@/lib/data';
 
 export default function RecipesExplorer({ recipes: initialRecipes }) {
-  const { add, openDrawer } = useCart();
   const [recipes, setRecipes] = useState(initialRecipes);
   const [filterId, setFilterId] = useState('all');
   const [active, setActive] = useState(null);
-  const [addedAll, setAddedAll] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -48,12 +46,6 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
     filterId === 'all'
       ? recipes
       : recipes.filter((r) => r.spiceIds.includes(filterId));
-
-  const addRecipeBundle = (recipe) => {
-    recipe.spiceIds.forEach((id) => add(id, '250g', 1, false));
-    setAddedAll(true);
-    setTimeout(() => setAddedAll(false), 1800);
-  };
 
   return (
     <>
@@ -104,7 +96,6 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                     className="pill"
                     style={{ width: '100%', justifyContent: 'center' }}
                     onClick={() => {
-                      setAddedAll(false);
                       setActive(r);
                     }}
                   >
@@ -183,44 +174,31 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                         {sp.name}
                       </Link>
                       <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>
-                        {sp.origin} · 250g pack · {fmt(sp.price)}
+                        {sp.origin} · 250g pack
                       </div>
                     </div>
-                    <button
-                      type="button"
+                    <WhatsAppLink
                       className="pill"
-                      onClick={() => add(sp.id, '250g', 1, false)}
+                      message={`Hi KAILASH! Please share the current price for ${sp.name} (250g).`}
                     >
-                      + Add 250g
-                    </button>
+                      Ask price
+                    </WhatsAppLink>
                   </div>
                 );
               })}
             </div>
 
             <div className="row" style={{ marginTop: 22 }}>
-              <button
-                type="button"
+              <WhatsAppLink
                 className="btn"
                 style={{ flex: 1 }}
-                onClick={() => addRecipeBundle(active)}
+                message={`Hi KAILASH! Please share the current prices for the spices used in ${active.name}: ${active.spiceIds
+                  .map((id) => findProduct(id)?.name)
+                  .filter(Boolean)
+                  .join(', ')} (250g packs).`}
               >
-                {addedAll
-                  ? 'All recipe spices added ✓'
-                  : `Add all ${active.spiceIds.length} spices to basket`}
-              </button>
-              {addedAll && (
-                <button
-                  type="button"
-                  className="pill"
-                  onClick={() => {
-                    setActive(null);
-                    openDrawer();
-                  }}
-                >
-                  Open Basket →
-                </button>
-              )}
+                Ask about these spices on WhatsApp
+              </WhatsAppLink>
             </div>
           </div>
         </div>
