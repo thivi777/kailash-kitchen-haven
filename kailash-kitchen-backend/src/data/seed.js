@@ -13,34 +13,26 @@ export const SIZES = {
 };
 
 export const CATS = [
-  'Chili & Pepper',
-  'Turmeric',
-  'Coriander',
-  'Cumin',
-  'Cardamom',
-  'Cinnamon',
-  'Whole Spices',
-  'Blends & Mixes',
-  'Coffee',
+  'Coffee Powder Collection',
+  'Spice Collection',
+  'Traditional Powder Collection',
+  'Traditional Homemade Specialities',
+  'Pickle Collection',
 ];
 
 export const CAT_NOTES = {
-  'Chili & Pepper': 'Vibrant northern heat & smoky sun-cured colour',
-  Turmeric: 'High-curcumin Matale roots with earthy warmth',
-  Coriander: 'Toasted citrus-sweet seeds for creamy curries',
-  Cumin: 'Oil-rich seeds built for fragrant oil tempering',
-  Cardamom: 'Shade-dried emerald highland pods',
-  Cinnamon: 'Hand-rolled Alba-grade true Ceylon quills',
-  'Whole Spices': 'Unbroken aromatics for slow braises & infusions',
-  'Blends & Mixes': 'Small-batch house roasts ready for the pan',
-  Coffee: 'Small-batch roasted & ground Ceylon coffee powder',
+  'Coffee Powder Collection': 'Premium roasted & ground Ceylon coffee with spice blends',
+  'Spice Collection': 'Pure, vibrant spices & masala blends for everyday cooking',
+  'Traditional Powder Collection': 'Classic powders & flours for traditional Sri Lankan recipes',
+  'Traditional Homemade Specialities': 'Time-tested recipes ground fresh in small batches',
+  'Pickle Collection': 'Homemade pickles with authentic, natural spices',
 };
 
 export const PRODUCTS = [
   {
     id: 'normal-coffee-powder',
     name: 'Normal Coffee Powder',
-    cat: 'Coffee',
+    cat: 'Coffee Powder Collection',
     origin: 'Nuwara Eliya',
     form: 'powder',
     image: '/images/Coffee_powder_in_ceramic_bowl_7c9bd68a.jpg',
@@ -60,7 +52,7 @@ export const PRODUCTS = [
   {
     id: 'sukku-coffee-powder',
     name: 'Sukku Coffee Powder',
-    cat: 'Coffee',
+    cat: 'Coffee Powder Collection',
     origin: 'Nuwara Eliya',
     form: 'powder',
     image: '/images/Sukku_coffee_powder_and_ingredients_d8481a07.jpg',
@@ -80,7 +72,7 @@ export const PRODUCTS = [
   {
     id: 'masala-coffee-powder',
     name: 'Masala Coffee Powder',
-    cat: 'Coffee',
+    cat: 'Coffee Powder Collection',
     origin: 'Nuwara Eliya',
     form: 'powder',
     image: '/images/Masala_coffee_powder_in_bowl_28a00888.jpg',
@@ -100,7 +92,7 @@ export const PRODUCTS = [
   {
     id: 'chilli-powder',
     name: 'Chilli Powder',
-    cat: 'Spices',
+    cat: 'Spice Collection',
     origin: 'Jaffna',
     form: 'powder',
     image: '/images/Chilli_powder_in_bowl_59384765.jpg',
@@ -120,7 +112,7 @@ export const PRODUCTS = [
   {
     id: 'turmeric-powder-spice',
     name: 'Turmeric Powder',
-    cat: 'Spices',
+    cat: 'Spice Collection',
     origin: 'Matale',
     form: 'powder',
     image: '/images/Turmeric_powder_in_ceramic_bowl_7d74480d.jpg',
@@ -140,7 +132,7 @@ export const PRODUCTS = [
   {
     id: 'jaffna-taste-curry-powder',
     name: 'Jaffna Taste Curry Powder',
-    cat: 'Masala',
+    cat: 'Spice Collection',
     origin: 'Jaffna',
     form: 'blend',
     image: '/images/Curry_powder_and_spices_2cbbe054.jpg',
@@ -160,7 +152,7 @@ export const PRODUCTS = [
   {
     id: 'thiriposa-powder',
     name: 'Thiriposa Powder',
-    cat: 'Masala',
+    cat: 'Traditional Powder Collection',
     origin: 'Kandy',
     form: 'blend',
     image: '/images/Thiriposa_powder_in_ceramic_bowl_520b712b.jpg',
@@ -180,7 +172,7 @@ export const PRODUCTS = [
   {
     id: 'rice-flour',
     name: 'Rice Flour',
-    cat: 'Flours',
+    cat: 'Traditional Powder Collection',
     origin: 'Kurunegala',
     form: 'flour',
     image: '/images/Rice_flour_in_bowl_8eb74e51.jpg',
@@ -200,7 +192,7 @@ export const PRODUCTS = [
   {
     id: 'vadagam-powder',
     name: 'Vadagam',
-    cat: 'Powders',
+    cat: 'Traditional Homemade Specialities',
     origin: 'Jaffna',
     form: 'powder',
     image: '/images/Arranging_vadagam_in_ceramic_bowl_fc72753a.jpg',
@@ -219,8 +211,8 @@ export const PRODUCTS = [
   },
   {
     id: 'pickles-mixed',
-    name: 'Pickles',
-    cat: 'Pickles',
+    name: 'Homemade Pickles',
+    cat: 'Pickle Collection',
     origin: 'Colombo',
     form: 'paste',
     image: '/images/Pickle_jar_with_spices_6b8e3ae6.jpg',

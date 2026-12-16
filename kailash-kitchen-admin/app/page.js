@@ -30,14 +30,11 @@ const STATUS_OPTIONS = ['pending', 'packing', 'dispatched', 'delivered', 'cancel
 const STOREFRONT_URL =
   process.env.NEXT_PUBLIC_STOREFRONT_URL || 'http://localhost:3000';
 const CATS = [
-  'Chili & Pepper',
-  'Turmeric',
-  'Coriander',
-  'Cumin',
-  'Cardamom',
-  'Cinnamon',
-  'Whole Spices',
-  'Blends & Mixes',
+  'Coffee Powder Collection',
+  'Spice Collection',
+  'Traditional Powder Collection',
+  'Traditional Homemade Specialities',
+  'Pickle Collection',
 ];
 
 function playBeep() {
@@ -89,7 +86,7 @@ export default function AdminDashboard() {
   // New Product form
   const [newProd, setNewProd] = useState({
     name: '',
-    cat: 'Blends & Mixes',
+    cat: 'Spice Collection',
     origin: 'Home Kitchen',
     price: '',
     heat: 2,
@@ -202,7 +199,7 @@ export default function AdminDashboard() {
       });
       setNewProd({
         name: '',
-        cat: 'Blends & Mixes',
+        cat: 'Spice Collection',
         origin: 'Home Kitchen',
         price: '',
         heat: 2,
