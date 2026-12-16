@@ -3,6 +3,7 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Our Story – KAILASH – Homemade Foods & Powders',
   description: 'Traditional flavours, made with love. Discover how KAILASH brings homemade goodness to your kitchen.',
+  // Force rebuild v2
 };
 
 const PROMISES = [
