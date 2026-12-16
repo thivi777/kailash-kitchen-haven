@@ -3,18 +3,21 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import WhatsAppLink from './WhatsAppLink';
+import { useLanguage, translations } from '@/context/LanguageContext';
 
 const NAV_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/shop', label: 'Shop' },
-  { href: '/categories', label: 'Categories', chevron: true },
-  { href: '/recipes', label: 'Recipes' },
-  { href: '/about', label: 'About' },
+  { href: '/', label: 'home' },
+  { href: '/shop', label: 'shop' },
+  { href: '/categories', label: 'categories', chevron: true },
+  { href: '/recipes', label: 'recipes' },
+  { href: '/about', label: 'about' },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { language, switchLanguage, mounted } = useLanguage();
+  const t = (key) => translations[language][key] || translations.en[key];
 
   useEffect(() => {
     setMobileOpen(false);
@@ -69,7 +72,7 @@ export default function Header() {
                   href={item.href}
                   className={isActive ? 'active' : ''}
                 >
-                  <span>{item.label}</span>
+                  <span>{t(item.label)}</span>
                   {item.chevron && (
                     <svg
                       width="12"
@@ -89,11 +92,56 @@ export default function Header() {
           </nav>
 
           <div className="nav-icons">
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                borderRight: '1px solid var(--line)',
+                paddingRight: 12,
+              }}
+            >
+              <button
+                onClick={() => switchLanguage('en')}
+                style={{
+                  background: language === 'en' ? 'var(--gold)' : 'transparent',
+                  color: language === 'en' ? 'var(--mahogany)' : 'var(--text-light)',
+                  border: 'none',
+                  padding: '6px 10px',
+                  borderRadius: 4,
+                  cursor: 'pointer',
+                  fontSize: 12,
+                  fontWeight: 600,
+                  transition: 'all 0.2s',
+                }}
+                title="English"
+              >
+                EN
+              </button>
+              <button
+                onClick={() => switchLanguage('ta')}
+                style={{
+                  background: language === 'ta' ? 'var(--gold)' : 'transparent',
+                  color: language === 'ta' ? 'var(--mahogany)' : 'var(--text-light)',
+                  border: 'none',
+                  padding: '6px 10px',
+                  borderRadius: 4,
+                  cursor: 'pointer',
+                  fontSize: 12,
+                  fontWeight: 600,
+                  transition: 'all 0.2s',
+                }}
+                title="Tamil"
+              >
+                TA
+              </button>
+            </div>
+
             <Link
               href="/shop"
               className="nav-icon-btn"
-              aria-label="Search spices"
-              title="Search spices"
+              aria-label={t('search')}
+              title={t('search')}
             >
               <svg
                 width="18"
@@ -114,8 +162,8 @@ export default function Header() {
             <Link
               href="/about"
               className="nav-icon-btn"
-              aria-label="About KAILASH"
-              title="Our Story"
+              aria-label={t('ourStory')}
+              title={t('ourStory')}
             >
               <svg
                 width="18"
@@ -138,7 +186,7 @@ export default function Header() {
               style={{ padding: '9px 16px', fontSize: 13 }}
               message="Hi KAILASH! Please share your current product prices and ordering details."
             >
-              WhatsApp us
+              {t('whatsapp')}
             </WhatsAppLink>
           </div>
         </div>
@@ -207,16 +255,50 @@ export default function Header() {
                       background: isActive ? 'rgba(255,255,255,0.08)' : 'transparent',
                     }}
                   >
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 );
               })}
+              <div style={{ display: 'flex', gap: 8, margin: '12px 14px 0 14px' }}>
+                <button
+                  onClick={() => switchLanguage('en')}
+                  style={{
+                    background: language === 'en' ? 'var(--gold)' : 'rgba(255,255,255,0.1)',
+                    color: language === 'en' ? 'var(--mahogany)' : 'var(--text-light)',
+                    border: 'none',
+                    padding: '8px 12px',
+                    borderRadius: 6,
+                    cursor: 'pointer',
+                    fontSize: 13,
+                    fontWeight: 600,
+                    flex: 1,
+                  }}
+                >
+                  English (EN)
+                </button>
+                <button
+                  onClick={() => switchLanguage('ta')}
+                  style={{
+                    background: language === 'ta' ? 'var(--gold)' : 'rgba(255,255,255,0.1)',
+                    color: language === 'ta' ? 'var(--mahogany)' : 'var(--text-light)',
+                    border: 'none',
+                    padding: '8px 12px',
+                    borderRadius: 6,
+                    cursor: 'pointer',
+                    fontSize: 13,
+                    fontWeight: 600,
+                    flex: 1,
+                  }}
+                >
+                  Tamil (TA)
+                </button>
+              </div>
               <WhatsAppLink
                 className="btn-gold"
                 style={{ marginTop: 12, width: '100%' }}
                 message="Hi KAILASH! Please share your current product prices and ordering details."
               >
-                Contact us on WhatsApp
+                {t('contact')}
               </WhatsAppLink>
             </nav>
           </div>

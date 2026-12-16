@@ -3,6 +3,7 @@ import { Playfair_Display, DM_Sans } from 'next/font/google';
 import CartProvider from '@/components/CartProvider';
 import Header from '@/components/Header';
 import Link from 'next/link';
+import { LanguageProvider } from '@/context/LanguageContext';
 
 const display = Playfair_Display({
   subsets: ['latin'],
@@ -25,9 +26,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${display.variable} ${body.variable}`}>
-        <CartProvider>
-          <Header />
-          <main>{children}</main>
+        <LanguageProvider>
+          <CartProvider>
+            <Header />
+            <main>{children}</main>
           <footer className="site-footer">
             <div className="container">
               <div className="footer-grid">
@@ -131,7 +133,8 @@ export default function RootLayout({ children }) {
               </div>
             </div>
           </footer>
-        </CartProvider>
+          </CartProvider>
+        </LanguageProvider>
       </body>
     </html>
   );
