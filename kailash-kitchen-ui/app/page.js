@@ -6,27 +6,28 @@ import BestSellersGrid from '@/components/BestSellersGrid';
 import Newsletter from '@/components/Newsletter';
 import SpiceArt from '@/components/SpiceArt';
 import { CATS, PRODUCTS } from '@/lib/data';
+import { useLanguage, translations } from '@/context/LanguageContext';
 
 const TRUST_STRIP = [
   [
     <svg key="leaf" width="24" height="24" viewBox="0 0 24 24" fill="none"     stroke="#781A18" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg>,
-    'Farm Sourced',
-    'Directly from trusted farms',
+    'farmSourced',
+    'farmSourcedDesc',
   ],
   [
     <svg key="lab" width="24" height="24" viewBox="0 0 24 24" fill="none"     stroke="#781A18" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>,
-    'Lab Tested',
-    'For purity & safety',
+    'labTested',
+    'labTestedDesc',
   ],
   [
     <svg key="aroma" width="24" height="24" viewBox="0 0 24 24" fill="none"     stroke="#781A18" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11h16a1 1 0 0 1 1 1 8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8 1 1 0 0 1 1-1Z" /><path d="m14 11 4-6" /></svg>,
-    'Rich in Aroma',
-    'Natural oils & bold flavor',
+    'richAroma',
+    'richAromaDesc',
   ],
   [
     <svg key="fast" width="24" height="24" viewBox="0 0 24 24" fill="none"     stroke="#781A18" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13" /><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" /></svg>,
-    'Fast Delivery',
-    'Fresh spices at your door',
+    'fastDelivery',
+    'fastDeliveryDesc',
   ],
 ];
 
@@ -43,6 +44,11 @@ export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
   const wheelLocked = useRef(false);
   const touchStartX = useRef(null);
+  const { language, mounted } = useLanguage();
+  const t = (key) => {
+    if (!mounted) return translations.en[key] || '';
+    return translations[language]?.[key] || translations.en[key] || '';
+  };
   // Force rebuild
 
   useEffect(() => {
@@ -120,22 +126,21 @@ export default function Home() {
             src="/images/Gemini_Generated_Image_f9cf28f9cf28f9cf.png"
             alt="KAILASH - HOMEMADE PRODUCTS"
           />
-          <span className="hero-eyebrow">SWEETS • PICKLES • POWDERS • COFFEE • SPICES</span>
+          <span className="hero-eyebrow">{t('homeEyebrow')}</span>
           <h1 className="hero-title">
-            Authentic Spices <br />
-            for a <span className="gold">Richer,</span> <br />
-            <span className="gold">Healthier Life</span>
+            {t('homeTitle')} <br />
+            {t('homeTitlePart2')} <span className="gold">{t('homeTitleRicher')}</span> <br />
+            <span className="gold">{t('homeTitleHealthier')}</span>
           </h1>
           <p className="hero-sub">
-            Sourced from the finest farms, naturally processed, and delivered
-            fresh to your kitchen.
+            {t('homeSubtitle')}
           </p>
           <div className="hero-actions">
             <Link href="/shop" className="btn-gold">
-              Shop Spices →
+              {t('shopSpices')}
             </Link>
             <Link href="/categories" className="btn-outline-light">
-              Explore Categories
+              {t('exploreCategories')}
             </Link>
           </div>
 
@@ -161,9 +166,9 @@ export default function Home() {
         <div className="container">
           <div className="section-head-center">
             <h2>
-              Explore Our <span className="accent-crimson">Product Collection</span>
+              {t('exploreProductCollection')}
             </h2>
-            <p>A wide range of pure and aromatic powders, coffee, pickles & spices for every kitchen.</p>
+            <p>{t('explorerProductCollectionDesc')}</p>
           </div>
 
           <div className="collection-grid">
@@ -188,10 +193,10 @@ export default function Home() {
           <div className="row" style={{ marginBottom: 28, alignItems: 'flex-end' }}>
             <div>
               <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 36px)' }}>
-                Best <span className="accent-gold">Sellers</span>
+                {t('bestSellers')} <span className="accent-gold"></span>
               </h2>
               <p style={{ margin: '6px 0 0', color: 'var(--text-light-muted)', fontSize: 14.5 }}>
-                Our most loved, kitchen-essential spices.
+                {t('bestSellersDesc')}
               </p>
             </div>
             <Link
@@ -203,7 +208,7 @@ export default function Home() {
                 fontWeight: 600,
               }}
             >
-              View All Products →
+              {t('viewAllProducts')}
             </Link>
           </div>
 
@@ -218,16 +223,14 @@ export default function Home() {
             <div>
               <span className="story-eyebrow">OUR STORY</span>
               <h2 className="story-title">
-                Homemade <span className="accent-crimson">in our</span> <br />
-                kitchen, <span className="accent-crimson">for yours</span>
+                {t('ourStorySection')} <span className="accent-crimson">{t('ourStoryTitleAlt')}</span> <br />
+                {t('ourStoryTitlePart2')}
               </h2>
               <p className="story-copy">
-                Every masala is ground and packed in small batches at home,
-                keeping the natural aroma, vibrant colour, and authentic taste
-                intact for your everyday cooking.
+                {t('ourStoryCopy')}
               </p>
               <Link href="/about" className="btn-crimson">
-                Learn More →
+                {t('learnMore')}
               </Link>
             </div>
 
@@ -245,12 +248,12 @@ export default function Home() {
       <section className="trust-strip" aria-label="KAILASH quality promises">
         <div className="container">
           <div className="trust-strip-grid">
-            {TRUST_STRIP.map(([icon, title, desc]) => (
-              <div key={title} className="trust-strip-item">
+            {TRUST_STRIP.map(([icon, titleKey, descKey]) => (
+              <div key={titleKey} className="trust-strip-item">
                 <span aria-hidden="true">{icon}</span>
                 <div>
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
+                  <h3>{t(titleKey)}</h3>
+                  <p>{t(descKey)}</p>
                 </div>
               </div>
             ))}
@@ -268,14 +271,13 @@ export default function Home() {
         <div className="recipes-banner-scrim" aria-hidden="true" />
         <div className="recipes-banner-content">
           <h2>
-            Recipes &amp; <span className="accent-gold">Cooking Ideas</span>
+            {t('recipesTitle')} <span className="accent-gold">{t('recipesTitlePart2')}</span>
           </h2>
           <p>
-            Discover delicious recipes, kitchen tips, and new ways to use your
-            favorite spices.
+            {t('recipesDesc')}
           </p>
           <Link href="/recipes" className="btn-cream">
-            Explore Recipes →
+            {t('exploreRecipes')}
           </Link>
         </div>
       </section>
