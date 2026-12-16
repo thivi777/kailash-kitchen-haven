@@ -19,44 +19,47 @@ export default function About() {
         <Link href="/">Home</Link> / <span>Our Story</span>
       </div>
 
-      {/* Hero Section with Image */}
-      <div style={{ marginBottom: 56 }}>
-        <div style={{ borderRadius: 24, overflow: 'hidden', marginBottom: 32, boxShadow: '0 18px 36px rgba(36, 8, 8, 0.12)' }}>
-          <img
-            src="/images/Pickle_jar_with_spices_6b8e3ae6.jpg"
-            alt="KAILASH Homemade Products - Traditional Flavours Made with Love"
-            style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
-          />
-        </div>
-      </div>
-
-      {/* Story Section */}
+      {/* Story Section - Content on Left, Image on Right */}
       <section style={{ marginBottom: 56 }}>
-        <span className="eyebrow">Our Story · Homemade with Love</span>
-        <h1 style={{ fontSize: 'clamp(32px, 4.2vw, 48px)', lineHeight: 1.08, marginBottom: 24 }}>
-          Traditional flavours, made with love for your home.
-        </h1>
-        
-        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 20 }}>
-            Welcome to <strong>KAILASH HOMEMADE PRODUCTS</strong>!
-          </p>
-          
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 20 }}>
-            We believe that every meal becomes special with the right taste and traditional flavours. KAILASH was created with a passion for bringing homemade goodness and familiar Sri Lankan flavours to your kitchen.
-          </p>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(28px, 5vw, 56px)', alignItems: 'center' }}>
+          {/* Left: Text Content */}
+          <div>
+            <span className="eyebrow">Our Story · Homemade with Love</span>
+            <h1 style={{ fontSize: 'clamp(32px, 4.2vw, 48px)', lineHeight: 1.08, marginBottom: 24 }}>
+              Traditional flavours, made with love for your home.
+            </h1>
+            
+            <div>
+              <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 20 }}>
+                Welcome to <strong>KAILASH HOMEMADE PRODUCTS</strong>!
+              </p>
+              
+              <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 20 }}>
+                We believe that every meal becomes special with the right taste and traditional flavours. KAILASH was created with a passion for bringing homemade goodness and familiar Sri Lankan flavours to your kitchen.
+              </p>
 
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 20 }}>
-            From aromatic coffee powders and traditional spice blends to nutritious powders, rice flour, vadagam and delicious homemade pickles, we offer a variety of products prepared with care.
-          </p>
+              <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 20 }}>
+                From aromatic coffee powders and traditional spice blends to nutritious powders, rice flour, vadagam and delicious homemade pickles, we offer a variety of products prepared with care.
+              </p>
 
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 32, fontWeight: 600 }}>
-            Our aim is simple: to bring quality, freshness and authentic taste to every home.
-          </p>
+              <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 32, fontWeight: 600 }}>
+                Our aim is simple: to bring quality, freshness and authentic taste to every home.
+              </p>
 
-          <Link className="btn-crimson" href="/shop">
-            Explore Our Products →
-          </Link>
+              <Link className="btn-crimson" href="/shop">
+                Explore Our Products →
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Image */}
+          <div style={{ borderRadius: 16, overflow: 'hidden', boxShadow: '0 18px 36px rgba(36, 8, 8, 0.12)' }}>
+            <img
+              src="/images/Kailash Homemade Sri Lankan Flavours.png"
+              alt="KAILASH Homemade Sri Lankan Flavours"
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+            />
+          </div>
         </div>
       </section>
 
