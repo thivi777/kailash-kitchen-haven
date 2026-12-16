@@ -31,12 +31,12 @@ const TRUST_STRIP = [
 ];
 
 const HERO_SLIDES = [
-  '/images/hero-pickles.jpg',
-  '/images/hero-powder.jpg',
-  '/images/hero-coffee.jpg',
-  '/images/hero-curry.jpg',
-  '/images/hero-spices.jpg',
-  '/images/hero-turmeric.jpg',
+  '/images/Coffee_powder_in_ceramic_bowl_7c9bd68a.jpg',
+  '/images/Pickle_jar_with_spices_6b8e3ae6.jpg',
+  '/images/Curry_powder_and_spices_2cbbe054.jpg',
+  '/images/Turmeric_powder_in_ceramic_bowl_7d74480d.jpg',
+  '/images/Chilli_powder_in_bowl_59384765.jpg',
+  '/images/Sukku_coffee_powder_and_ingredients_d8481a07.jpg',
 ];
 
 export default function Home() {
@@ -262,7 +262,7 @@ export default function Home() {
       <section className="recipes-banner">
         <div
           className="recipes-banner-bg"
-          style={{ backgroundImage: 'url(/images/hero-spices.jpg)' }}
+          style={{ backgroundImage: 'url(/images/Masala_coffee_powder_in_bowl_28a00888.jpg)' }}
           aria-hidden="true"
         />
         <div className="recipes-banner-scrim" aria-hidden="true" />
