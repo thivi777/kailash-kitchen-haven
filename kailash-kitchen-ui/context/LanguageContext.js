@@ -15,6 +15,12 @@ export const translations = {
     whatsapp: 'WhatsApp us',
     contact: 'Contact us on WhatsApp',
     ourStory: 'Our Story',
+    // Categories (English)
+    'Coffee Powder Collection': 'Coffee Powder Collection',
+    'Spice Collection': 'Spice Collection',
+    'Traditional Powder Collection': 'Traditional Powder Collection',
+    'Traditional Homemade Specialities': 'Traditional Homemade Specialities',
+    'Pickle Collection': 'Pickle Collection',
     // Product names (English)
     'normal-coffee-powder': 'Normal Coffee Powder',
     'sukku-coffee-powder': 'Sukku Coffee Powder',
@@ -37,6 +43,12 @@ export const translations = {
     whatsapp: 'WhatsApp',
     contact: 'WhatsApp இல் எங்களை தொடர்பு கொள்ளவும்',
     ourStory: 'எங்கள் கதை',
+    // Categories (Tamil)
+    'Coffee Powder Collection': 'காபி பொடி சேகரணை',
+    'Spice Collection': 'மசாலா சேகரணை',
+    'Traditional Powder Collection': 'பாரம்பரிய பொடி சேகரணை',
+    'Traditional Homemade Specialities': 'பாரம்பரிய வீட்டுப் சிறப்புக்கள்',
+    'Pickle Collection': 'ஊறுகாய் சேகரணை',
     // Product names (Tamil)
     'normal-coffee-powder': 'சாதாரண காபி பொடி',
     'sukku-coffee-powder': 'சுக்கு காபி பொடி',

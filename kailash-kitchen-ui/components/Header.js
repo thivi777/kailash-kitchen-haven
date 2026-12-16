@@ -16,12 +16,9 @@ const NAV_LINKS = [
 export default function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [catDropdownOpen, setCatDropdownOpen] = useState(false);
   const { language, switchLanguage, mounted } = useLanguage();
   const t = (key) => translations[language][key] || translations.en[key];
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -36,15 +33,6 @@ export default function Header() {
       <header className="site-header">
         <div className="nav-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button
-              type="button"
-              className="nav-icon-btn menu-btn"
-              aria-label="Open navigation menu"
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen(true)}
-            >
-              ☰
-            </button>
             <Link className="logo" href="/">
               <img
                 className="brand-logo-mark"
@@ -66,6 +54,110 @@ export default function Header() {
                 item.href === '/'
                   ? pathname === '/'
                   : pathname.startsWith(item.href);
+              
+              // Special handling for categories dropdown
+              if (item.label === 'categories') {
+                return (
+                  <div key={item.href} style={{ position: 'relative' }}>
+                    <button
+                      onClick={() => setCatDropdownOpen(!catDropdownOpen)}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: isActive ? 'var(--gold)' : 'var(--text-light)',
+                        cursor: 'pointer',
+                        fontSize: 15,
+                        fontWeight: 500,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        padding: '8px 0',
+                      }}
+                    >
+                      <span>{t(item.label)}</span>
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        aria-hidden="true"
+                        style={{ transform: catDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                      >
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </button>
+                    
+                    {catDropdownOpen && (
+                      <div
+                        style={{
+                          position: 'absolute',
+                          top: '100%',
+                          left: 0,
+                          marginTop: 8,
+                          background: 'var(--mahogany)',
+                          borderRadius: 8,
+                          padding: '8px 0',
+                          minWidth: '240px',
+                          boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+                          zIndex: 1000,
+                        }}
+                      >
+                        <Link
+                          href="/categories"
+                          onClick={() => setCatDropdownOpen(false)}
+                          style={{
+                            display: 'block',
+                            padding: '10px 16px',
+                            color: 'var(--text-light)',
+                            textDecoration: 'none',
+                            borderBottom: '1px solid rgba(255,255,255,0.1)',
+                          }}
+                        >
+                          View All Categories
+                        </Link>
+                        <div style={{ padding: '8px 16px', fontSize: 12, color: 'var(--text-light-muted)' }}>
+                          Language:
+                        </div>
+                        <button
+                          onClick={() => switchLanguage('en')}
+                          style={{
+                            width: '100%',
+                            background: language === 'en' ? 'rgba(255,215,0,0.2)' : 'transparent',
+                            border: 'none',
+                            padding: '8px 16px',
+                            color: 'var(--text-light)',
+                            cursor: 'pointer',
+                            textAlign: 'left',
+                            fontSize: 13,
+                            fontWeight: language === 'en' ? 600 : 400,
+                          }}
+                        >
+                          🇬🇧 English
+                        </button>
+                        <button
+                          onClick={() => switchLanguage('ta')}
+                          style={{
+                            width: '100%',
+                            background: language === 'ta' ? 'rgba(255,215,0,0.2)' : 'transparent',
+                            border: 'none',
+                            padding: '8px 16px',
+                            color: 'var(--text-light)',
+                            cursor: 'pointer',
+                            textAlign: 'left',
+                            fontSize: 13,
+                            fontWeight: language === 'ta' ? 600 : 400,
+                          }}
+                        >
+                          🇱🇰 Tamil
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+              
               return (
                 <Link
                   key={item.href}

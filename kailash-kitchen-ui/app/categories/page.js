@@ -1,13 +1,13 @@
+'use client';
+
 import Link from 'next/link';
 import SpiceArt from '@/components/SpiceArt';
 import { CATS, CAT_NOTES, PRODUCTS } from '@/lib/data';
-
-export const metadata = {
-  title: 'Categories – KAILASH – Homemade Foods & Powders',
-  description: 'Explore authentic powder products, chilies, turmeric, Ceylon cinnamon, cardamom, and blends.',
-};
+import { useLanguage, translations } from '@/context/LanguageContext';
 
 export default function Categories() {
+  const { language } = useLanguage();
+  const t = (key) => translations[language][key] || translations.en[key];
   return (
     <div className="wrap">
       <div className="crumb">
@@ -45,7 +45,7 @@ export default function Categories() {
                 )}
               </div>
               <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
-                <h3 style={{ fontSize: 19 }}>{c}</h3>
+                <h3 style={{ fontSize: 19 }}>{t(c)}</h3>
                 <p style={{ margin: 0, fontSize: 13.5, color: 'var(--muted)' }}>{CAT_NOTES[c]}</p>
                 <div className="row" style={{ marginTop: 'auto', paddingTop: 10, fontSize: 13.5, fontWeight: 600 }}>
                   <span style={{ color: 'var(--muted)' }}>
