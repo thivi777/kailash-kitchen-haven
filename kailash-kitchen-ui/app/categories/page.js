@@ -46,7 +46,7 @@ export default function Categories() {
               </div>
               <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
                 <h3 style={{ fontSize: 19 }}>{t(c)}</h3>
-                <p style={{ margin: 0, fontSize: 13.5, color: 'var(--muted)' }}>{CAT_NOTES[c]}</p>
+                <p style={{ margin: 0, fontSize: 13.5, color: 'var(--muted)' }}>{t(`cat_${c}`)}</p>
                 <div className="row" style={{ marginTop: 'auto', paddingTop: 10, fontSize: 13.5, fontWeight: 600 }}>
                   <span style={{ color: 'var(--muted)' }}>
                     {items.length} product{items.length === 1 ? '' : 's'}

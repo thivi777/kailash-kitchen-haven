@@ -21,6 +21,12 @@ export const translations = {
     'Traditional Powder Collection': 'Traditional Powder Collection',
     'Traditional Homemade Specialities': 'Traditional Homemade Specialities',
     'Pickle Collection': 'Pickle Collection',
+    // Category descriptions (English)
+    'cat_Coffee Powder Collection': 'Premium roasted & ground Ceylon coffee with spice blends',
+    'cat_Spice Collection': 'Pure, vibrant spices & masala blends for everyday cooking',
+    'cat_Traditional Powder Collection': 'Classic powders & flours for traditional Sri Lankan recipes',
+    'cat_Traditional Homemade Specialities': 'Time-tested recipes ground fresh in small batches',
+    'cat_Pickle Collection': 'Homemade pickles with authentic, natural spices',
     // Product names (English)
     'normal-coffee-powder': 'Normal Coffee Powder',
     'sukku-coffee-powder': 'Sukku Coffee Powder',
@@ -49,6 +55,12 @@ export const translations = {
     'Traditional Powder Collection': 'பாரம்பரிய பொடி சேகரணை',
     'Traditional Homemade Specialities': 'பாரம்பரிய வீட்டுப் சிறப்புக்கள்',
     'Pickle Collection': 'ஊறுகாய் சேகரணை',
+    // Category descriptions (Tamil)
+    'cat_Coffee Powder Collection': 'சிறந்த வறுத்த செயிலோன் காபி பொடி மசாலா கலவையுடன்',
+    'cat_Spice Collection': 'தினசரி சமையலுக்கான தூய, ஜீவন்த மசாலா கலவைகள்',
+    'cat_Traditional Powder Collection': 'பாரம்பரிய இலங்கை சமையல் சமையலுக்கான பொடிகள்',
+    'cat_Traditional Homemade Specialities': 'சிறிய பட்டியில் புதிதாக அரைக்கப்பட்ட கால சோதிக்கப்பட்ட சமையல்',
+    'cat_Pickle Collection': 'உண்மை, இயற்கை மசாலாக்களுடன் வீட்டில் செய்யப்பட்ட ஊறுகாய்',
     // Product names (Tamil)
     'normal-coffee-powder': 'சாதாரண காபி பொடி',
     'sukku-coffee-powder': 'சுக்கு காபி பொடி',
