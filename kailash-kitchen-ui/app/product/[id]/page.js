@@ -1,29 +1,47 @@
+'use client';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { useParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import WhatsAppInquiry from '@/components/WhatsAppInquiry';
 import ProductCard from '@/components/ProductCard';
 import Heat from '@/components/Heat';
 import SpiceArt from '@/components/SpiceArt';
 import { fetchProduct, fetchProducts } from '@/lib/api';
+import { useLanguage, translations } from '@/context/LanguageContext';
 
-export const dynamic = 'force-dynamic';
+export default function Product() {
+  const params = useParams();
+  const { language, mounted } = useLanguage();
+  const t = (key) => {
+    if (!mounted) return translations.en[key] || '';
+    return translations[language]?.[key] || translations.en[key] || '';
+  };
 
-export async function generateMetadata({ params }) {
-  try {
-    const { product } = await fetchProduct(params.id);
-    return { title: `${product.name} – KAILASH` };
-  } catch (error) {
-    if (error.status === 404)     return { title: 'Product not found – KAILASH' };
-    throw error;
+  const [p, setP] = useState(null);
+  const [related, setRelated] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadProducts = async () => {
+      try {
+        const { products } = await fetchProducts();
+        const product = products.find((prod) => prod.id === params.id);
+        if (product) {
+          setP(product);
+          setRelated(products.filter((x) => x.id !== product.id && x.inStock !== false).slice(0, 4));
+        }
+      } catch (error) {
+        console.error('Error loading product:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadProducts();
+  }, [params.id]);
+
+  if (loading || !p) {
+    return <div className="wrap"><p>Loading...</p></div>;
   }
-}
-
-export default async function Product({ params }) {
-  const { products } = await fetchProducts();
-  const p = products.find((product) => product.id === params.id);
-  if (!p) notFound();
-
-  const related = products.filter((x) => x.id !== p.id && x.inStock !== false).slice(0, 4);
 
   return (
     <>
@@ -36,8 +54,8 @@ export default async function Product({ params }) {
 
         <div className="pdp-grid">
           <div className="pdp-gallery">
-            <span className="tag">{p.origin} Origin</span>
-            <span className="rating-pill">Batch {p.batch}</span>
+            <span className="tag">{p.origin} {t('origin')}</span>
+            <span className="rating-pill">{t('batch')} {p.batch}</span>
             <SpiceArt p={p} variant="dark" />
           </div>
 
@@ -60,7 +78,7 @@ export default async function Product({ params }) {
               >
                 <span>
                   <span style={{ color: 'var(--gold)' }}>★</span>{' '}
-                  <strong style={{ color: 'var(--ink)' }}>{p.rating}</strong> ({p.reviews} reviews)
+                  <strong style={{ color: 'var(--ink)' }}>{p.rating}</strong> ({p.reviews} {t('reviews')})
                 </span>
                 <span>·</span>
                 <Heat level={p.heat} showLabel />
@@ -75,12 +93,12 @@ export default async function Product({ params }) {
 
             <div className="accordion-list">
               <details className="accordion-item" open>
-                <summary>Aroma &amp; Flavour Profile</summary>
+                <summary>{t('aromaFlavourProfile')}</summary>
                 <div className="accordion-body">{p.flavorNote}</div>
               </details>
 
               <details className="accordion-item" open>
-                <summary>Best Used In</summary>
+                <summary>{t('bestUsedIn')}</summary>
                 <div className="accordion-body">
                   <div className="use-tags">
                     {p.uses.map((u) => (
@@ -93,15 +111,15 @@ export default async function Product({ params }) {
               </details>
 
               <details className="accordion-item">
-                <summary>Origin, Batch &amp; Purity</summary>
+                <summary>{t('originBatchPurity')}</summary>
                 <div className="accordion-body">
-                  Harvested in <strong>{p.origin}, Sri Lanka</strong> (Batch{' '}
-                  <span className="tabular">{p.batch}</span>). Sun-dried and packed with zero added fillers, artificial colours, or preservatives.
+                  {t('harvestedIn')} <strong>{p.origin}, {t('sriLanka')}</strong> ({t('batch')}{' '}
+                  <span className="tabular">{p.batch}</span>). {t('sriLankaText')}
                 </div>
               </details>
 
               <details className="accordion-item">
-                <summary>Storage &amp; Freshness</summary>
+                <summary>{t('storageFreshness')}</summary>
                 <div className="accordion-body">{p.storage}</div>
               </details>
             </div>
@@ -113,13 +131,13 @@ export default async function Product({ params }) {
         <div className="container">
           <div className="row" style={{ marginBottom: 24 }}>
             <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)' }}>
-              Pairs Well <span className="accent-gold">With</span>
+              {t('pairsWellWith')} <span className="accent-gold">{t('with')}</span>
             </h2>
             <Link
               href="/shop"
               style={{ color: 'var(--text-light)', textDecoration: 'none', fontSize: 14, fontWeight: 600 }}
             >
-              Browse all spices →
+              {t('browseAllSpices')}
             </Link>
           </div>
           <div className="grid-4">

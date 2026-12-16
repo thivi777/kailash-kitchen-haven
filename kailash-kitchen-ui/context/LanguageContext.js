@@ -96,6 +96,20 @@ export const translations = {
     'rice-flour': 'Rice Flour',
     'vadagam-powder': 'Vadagam',
     'pickles-mixed': 'Homemade Pickles',
+    // Product Page (English)
+    'origin': 'Origin',
+    'batch': 'Batch',
+    'reviews': 'reviews',
+    'aromaFlavourProfile': 'Aroma & Flavour Profile',
+    'bestUsedIn': 'Best Used In',
+    'originBatchPurity': 'Origin, Batch & Purity',
+    'storageFreshness': 'Storage & Freshness',
+    'harvestedIn': 'Harvested in',
+    'sriLanka': 'Sri Lanka',
+    'sriLankaText': 'Sun-dried and packed with zero added fillers, artificial colours, or preservatives.',
+    'pairsWellWith': 'Pairs Well',
+    'with': 'With',
+    'browseAllSpices': 'Browse all spices →',
   },
   ta: {
     home: 'முகப்பு',
@@ -187,8 +201,20 @@ export const translations = {
     'rice-flour': 'அரிசி மாவு',
     'vadagam-powder': 'வடையம்',
     'pickles-mixed': 'வீட்டில் செய்த ஊறுகாய்',
-  },
-};
+    // Product Page (Tamil)
+    'origin': 'தோற்றம்',
+    'batch': 'பேட்ச்',
+    'reviews': 'மதிப்புரைகள்',
+    'aromaFlavourProfile': 'வாசம் & சுவை சுயவிவரம்',
+    'bestUsedIn': 'சிறந்ததாக பயன்படுத்தப்படும்',
+    'originBatchPurity': 'தோற்றம், பேட்ச் & தூய்மை',
+    'storageFreshness': 'சேமிப்பு & புதுமை',
+    'harvestedIn': 'அறுவடை செய்யப்பட்டது',
+    'sriLanka': 'இலங்கை',
+    'sriLankaText': 'சூரிய வறுத்த மற்றும் பூஜ்ய சேர்க்கப்பட்ட நிரப்புகளோ, செயற்கை வண்ணங்களோ, அல்லது பாதுகாப்புக்களோ இல்லாமல் பொதிக்கப்பட்டது.',
+    'pairsWellWith': 'நன்றாக இணைக்க',
+    'with': 'உடன்',
+    'browseAllSpices': 'அனைத்து மசாலாக்களை உலாவவும் →',
 
 export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState('en');
