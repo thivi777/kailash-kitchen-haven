@@ -10,7 +10,6 @@ const NAV_LINKS = [
   { href: '/shop', label: 'shop' },
   { href: '/categories', label: 'categories', chevron: true },
   { href: '/recipes', label: 'recipes' },
-  { href: '/language', label: 'language' },
   { href: '/about', label: 'about' },
 ];
 
@@ -18,6 +17,7 @@ export default function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [catDropdownOpen, setCatDropdownOpen] = useState(false);
+  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const { language, switchLanguage, mounted } = useLanguage();
   const t = (key) => translations[language][key] || translations.en[key];
 
@@ -27,7 +27,11 @@ export default function Header() {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        setCatDropdownOpen(false);
+        setLangDropdownOpen(false);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -160,54 +164,123 @@ export default function Header() {
                 </Link>
               );
             })}
+
+            {/* Language Dropdown */}
+            <div style={{ position: 'relative' }}>
+              <button
+                onClick={() => setLangDropdownOpen(!langDropdownOpen)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--text-light-muted)',
+                  cursor: 'pointer',
+                  fontSize: 15,
+                  fontWeight: 500,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '8px 0',
+                  transition: 'color 140ms ease',
+                }}
+                onMouseEnter={(e) => (e.target.style.color = 'var(--gold)')}
+                onMouseLeave={(e) => (e.target.style.color = 'var(--text-light-muted)')}
+              >
+                <span>{t('language')}</span>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  aria-hidden="true"
+                  style={{ transform: langDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              
+              {langDropdownOpen && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '100%',
+                    right: 0,
+                    marginTop: 8,
+                    background: 'var(--mahogany)',
+                    borderRadius: 8,
+                    padding: '8px 0',
+                    minWidth: '180px',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+                    zIndex: 1000,
+                  }}
+                >
+                  <button
+                    onClick={() => {
+                      switchLanguage('en');
+                      setLangDropdownOpen(false);
+                    }}
+                    style={{
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 16px',
+                      color: 'var(--text-light)',
+                      background: language === 'en' ? 'rgba(244, 190, 66, 0.15)' : 'transparent',
+                      border: 'none',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                      fontSize: 14,
+                      fontWeight: language === 'en' ? 600 : 400,
+                      transition: 'background 140ms ease',
+                    }}
+                    onMouseEnter={(e) => {
+                      if (language !== 'en') e.target.style.background = 'rgba(255,255,255,0.08)';
+                    }}
+                    onMouseLeave={(e) => {
+                      if (language !== 'en') e.target.style.background = 'transparent';
+                    }}
+                  >
+                    <span>English</span>
+                    {language === 'en' && <span style={{ color: 'var(--gold)', fontWeight: 700 }}>✓</span>}
+                  </button>
+                  <button
+                    onClick={() => {
+                      switchLanguage('ta');
+                      setLangDropdownOpen(false);
+                    }}
+                    style={{
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 16px',
+                      color: 'var(--text-light)',
+                      background: language === 'ta' ? 'rgba(244, 190, 66, 0.15)' : 'transparent',
+                      border: 'none',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                      fontSize: 14,
+                      fontWeight: language === 'ta' ? 600 : 400,
+                      transition: 'background 140ms ease',
+                    }}
+                    onMouseEnter={(e) => {
+                      if (language !== 'ta') e.target.style.background = 'rgba(255,255,255,0.08)';
+                    }}
+                    onMouseLeave={(e) => {
+                      if (language !== 'ta') e.target.style.background = 'transparent';
+                    }}
+                  >
+                    <span>Tamil</span>
+                    {language === 'ta' && <span style={{ color: 'var(--gold)', fontWeight: 700 }}>✓</span>}
+                  </button>
+                </div>
+              )}
+            </div>
           </nav>
 
           <div className="nav-icons">
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                borderRight: '1px solid var(--line)',
-                paddingRight: 12,
-              }}
-            >
-              <button
-                onClick={() => switchLanguage('en')}
-                style={{
-                  background: language === 'en' ? 'var(--gold)' : 'transparent',
-                  color: language === 'en' ? 'var(--mahogany)' : 'var(--text-light)',
-                  border: 'none',
-                  padding: '6px 10px',
-                  borderRadius: 4,
-                  cursor: 'pointer',
-                  fontSize: 12,
-                  fontWeight: 600,
-                  transition: 'all 0.2s',
-                }}
-                title="English"
-              >
-                EN
-              </button>
-              <button
-                onClick={() => switchLanguage('ta')}
-                style={{
-                  background: language === 'ta' ? 'var(--gold)' : 'transparent',
-                  color: language === 'ta' ? 'var(--mahogany)' : 'var(--text-light)',
-                  border: 'none',
-                  padding: '6px 10px',
-                  borderRadius: 4,
-                  cursor: 'pointer',
-                  fontSize: 12,
-                  fontWeight: 600,
-                  transition: 'all 0.2s',
-                }}
-                title="Tamil"
-              >
-                TA
-              </button>
-            </div>
-
             <Link
               href="/shop"
               className="nav-icon-btn"
@@ -227,28 +300,6 @@ export default function Header() {
               >
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </Link>
-
-            <Link
-              href="/about"
-              className="nav-icon-btn"
-              aria-label={t('ourStory')}
-              title={t('ourStory')}
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
               </svg>
             </Link>
 
@@ -330,43 +381,64 @@ export default function Header() {
                   </Link>
                 );
               })}
-              <div style={{ display: 'flex', gap: 8, margin: '12px 14px 0 14px' }}>
+
+              {/* Mobile Language Selector */}
+              <div style={{ marginTop: 12, padding: '0 14px' }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-light-muted)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  Language
+                </div>
                 <button
-                  onClick={() => switchLanguage('en')}
+                  onClick={() => {
+                    switchLanguage('en');
+                    setMobileOpen(false);
+                  }}
                   style={{
-                    background: language === 'en' ? 'var(--gold)' : 'rgba(255,255,255,0.1)',
-                    color: language === 'en' ? 'var(--mahogany)' : 'var(--text-light)',
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '10px 12px',
+                    marginBottom: 6,
+                    color: 'var(--text-light)',
+                    background: language === 'en' ? 'rgba(244, 190, 66, 0.15)' : 'rgba(255,255,255,0.08)',
                     border: 'none',
-                    padding: '8px 12px',
                     borderRadius: 6,
                     cursor: 'pointer',
-                    fontSize: 13,
-                    fontWeight: 600,
-                    flex: 1,
+                    fontSize: 15,
+                    fontWeight: language === 'en' ? 600 : 400,
                   }}
                 >
-                  English (EN)
+                  <span>English</span>
+                  {language === 'en' && <span style={{ color: 'var(--gold)' }}>✓</span>}
                 </button>
                 <button
-                  onClick={() => switchLanguage('ta')}
+                  onClick={() => {
+                    switchLanguage('ta');
+                    setMobileOpen(false);
+                  }}
                   style={{
-                    background: language === 'ta' ? 'var(--gold)' : 'rgba(255,255,255,0.1)',
-                    color: language === 'ta' ? 'var(--mahogany)' : 'var(--text-light)',
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '10px 12px',
+                    color: 'var(--text-light)',
+                    background: language === 'ta' ? 'rgba(244, 190, 66, 0.15)' : 'rgba(255,255,255,0.08)',
                     border: 'none',
-                    padding: '8px 12px',
                     borderRadius: 6,
                     cursor: 'pointer',
-                    fontSize: 13,
-                    fontWeight: 600,
-                    flex: 1,
+                    fontSize: 15,
+                    fontWeight: language === 'ta' ? 600 : 400,
                   }}
                 >
-                  Tamil (TA)
+                  <span>Tamil</span>
+                  {language === 'ta' && <span style={{ color: 'var(--gold)' }}>✓</span>}
                 </button>
               </div>
+
               <WhatsAppLink
                 className="btn-gold"
-                style={{ marginTop: 12, width: '100%' }}
+                style={{ marginTop: 12, width: 'calc(100% - 28px)', margin: '12px 14px 0 14px' }}
                 message="Hi KAILASH! Please share your current product prices and ordering details."
               >
                 {t('contact')}
