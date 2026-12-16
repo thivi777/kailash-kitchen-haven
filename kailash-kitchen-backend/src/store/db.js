@@ -99,6 +99,13 @@ async function getMongoDb() {
         settingsCol.insertOne({ _id: 'store', ...DEFAULT_SETTINGS }),
       ]);
     }
+    
+    // Auto-seed products if collection is empty but other data exists
+    if (productsCount === 0 && (adminsCount > 0 || settingsCount > 0)) {
+      const defaults = getDefaultStore();
+      await productsCol.insertMany(defaults.products);
+      console.log(`[DB] Auto-seeded ${defaults.products.length} products into MongoDB`);
+    }
     console.log(`[DB] Connected to MongoDB (${dbName})`);
     return mongoDb;
   } catch (err) {
