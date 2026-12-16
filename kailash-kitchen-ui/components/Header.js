@@ -22,6 +22,10 @@ export default function Header() {
   const t = (key) => translations[language][key] || translations.en[key];
 
   useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
