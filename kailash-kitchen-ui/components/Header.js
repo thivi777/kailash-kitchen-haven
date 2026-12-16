@@ -38,6 +38,15 @@ export default function Header() {
       <header className="site-header">
         <div className="nav-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <button
+              type="button"
+              className="nav-icon-btn menu-btn"
+              aria-label="Open navigation menu"
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen(true)}
+            >
+              ☰
+            </button>
             <Link className="logo" href="/">
               <img
                 className="brand-logo-mark"
