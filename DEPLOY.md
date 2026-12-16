@@ -31,8 +31,8 @@ PORT=4001
 CORS_ORIGINS=https://your-storefront.vercel.app,https://your-admin.vercel.app
 MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net
 MONGODB_DB=kailash_Homade_Product_app
-ADMIN_OWNER_USER=owner
-ADMIN_OWNER_PASS=YourStrongPassword@2026!
+ADMIN_OWNER_USER=choose-a-username
+ADMIN_OWNER_PASS=replace-with-a-unique-password-of-at-least-12-characters
 ADMIN_TOKEN_SECRET=your-random-secret-at-least-32-characters-long
 STOREFRONT_URL=https://your-storefront.vercel.app
 ADMIN_URL=https://your-admin.vercel.app
@@ -170,4 +170,53 @@ npx next dev -p 3006
 # → http://localhost:3006
 ```
 
-Admin login: **owner** / **KKHaven@2026!**
+Admin login: use the `ADMIN_OWNER_USER` and `ADMIN_OWNER_PASS` values configured in the backend environment. Set a unique password before production deployment.
+I understand the issues:
+
+1. ❌ Logo NOT showing in hero section
+2. ❌ Logo NOT showing in navbar
+3. ❌ Scroll dots (numbers) still showing at bottom right
+4. ❌ Changes not appearing on live site
+
+This means your commits **didn't push to GitHub**, so Vercel isn't updating.
+
+---
+
+## ✅ Let's Fix This Properly
+
+### **Step 1: Check if changes are saved locally**
+Open VS Code → `kailash-kitchen-ui/app/page.js`
+
+**Do you see the logo code you added?** (the `<img>` tag)
+- **YES** → Go to Step 2
+- **NO** → The changes didn't save
+
+---
+
+### **Step 2: Commit & Push to GitHub**
+
+1. **Open Source Control** (`Ctrl + Shift + G`)
+2. **Look at "Changes" section** — do you see files listed?
+3. If YES, click **"+"** to stage them
+4. Type message: `Add logo and hide scroll indicators`
+5. Click **"Commit"**
+6. Click **"Sync Changes"** ← **This is important!**
+
+---
+
+### **Step 3: Verify on GitHub**
+
+Go to: `https://github.com/thivi777/kailash-kitchen-haven`
+
+Do you see your new commit listed? 
+- **YES** → Vercel will update in 1-2 min
+- **NO** → Push didn't work
+
+---
+
+**Tell me:**
+1. Do you see logo code in `app/page.js`?
+2. Did you click "Sync Changes"?
+3. Can you see the commit on GitHub?
+
+Then I'll know what went wrong! 👇
