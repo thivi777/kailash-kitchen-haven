@@ -328,7 +328,7 @@ export const RECIPES = [
     serves: 4,
     color: '#5B2E1E',
     image: '/images/Thiriposa_powder_in_ceramic_bowl_520b712b.jpg',
-    spiceIds: ['jaffna-taste-curry-powder', 'thiriposa-powder', 'vadagam-powder'],
+    spiceIds: ['thiriposa-powder'],
     summary:
       'Sweet-savory sticky glaze infused with whole star anise, true Ceylon cinnamon, and warm finishing masala.',
     steps: [

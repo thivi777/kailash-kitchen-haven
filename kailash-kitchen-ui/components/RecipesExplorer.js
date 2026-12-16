@@ -152,15 +152,6 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
 
             <p style={{ color: 'var(--muted)', marginTop: 0 }}>{active.summary}</p>
 
-            <h3 style={{ fontSize: 18, margin: '20px 0 10px' }}>Method</h3>
-            <ol style={{ paddingLeft: 20, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {active.steps.map((step, idx) => (
-                <li key={idx} style={{ lineHeight: 1.55 }}>
-                  {step}
-                </li>
-              ))}
-            </ol>
-
             <h3 style={{ fontSize: 18, margin: '24px 0 10px' }}>
               Spices used in this recipe
             </h3>
@@ -200,6 +191,15 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                 );
               })}
             </div>
+
+            <h3 style={{ fontSize: 18, margin: '20px 0 10px' }}>Method</h3>
+            <ol style={{ paddingLeft: 20, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {active.steps.map((step, idx) => (
+                <li key={idx} style={{ lineHeight: 1.55 }}>
+                  {step}
+                </li>
+              ))}
+            </ol>
 
             <div className="row" style={{ marginTop: 22 }}>
               <WhatsAppLink
