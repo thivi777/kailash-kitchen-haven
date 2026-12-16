@@ -2,11 +2,6 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Our Story – KAILASH – Homemade Foods & Powders',
-  description: 'How KAILASH prepares and packs homemade foods and powders in small batches.',
-};
-
-export const metadata = {
-  title: 'Our Story – KAILASH – Homemade Foods & Powders',
   description: 'Traditional flavours, made with love. Discover how KAILASH brings homemade goodness to your kitchen.',
 };
 
