@@ -270,8 +270,8 @@ export const RECIPES = [
     difficulty: 'Medium',
     serves: 4,
     color: '#B3261E',
-    image: '/images/spice-chili.jpg',
-    spiceIds: ['red-chili-powder', 'coriander-powder', 'turmeric-powder'],
+    image: '/images/Chilli_powder_in_bowl_59384765.jpg',
+    spiceIds: ['chilli-powder', 'turmeric-powder-spice', 'curry-masala-powder'],
     summary:
       'A deeply aromatic northern-style coconut curry balanced with toasted coriander, vivid turmeric, and fiery Jaffna chili.',
     steps: [
@@ -287,8 +287,8 @@ export const RECIPES = [
     difficulty: 'Easy',
     serves: 4,
     color: '#E0A100',
-    image: '/images/spice-turmeric.jpg',
-    spiceIds: ['turmeric-powder', 'cumin-seeds', 'red-chili-powder'],
+    image: '/images/Turmeric_powder_in_ceramic_bowl_7d74480d.jpg',
+    spiceIds: ['turmeric-powder-spice', 'chilli-powder', 'rice-flour'],
     summary:
       'Silky red lentils simmered in turmeric and coconut milk, finished with crackling cumin seeds and crushed chili.',
     steps: [
@@ -304,8 +304,8 @@ export const RECIPES = [
     difficulty: 'Easy',
     serves: 2,
     color: '#9C5B2E',
-    image: '/images/spice-cinnamon.jpg',
-    spiceIds: ['cinnamon-sticks', 'cardamom-pods', 'star-anise'],
+    image: '/images/Masala_coffee_powder_in_bowl_28a00888.jpg',
+    spiceIds: ['masala-coffee-powder', 'sukku-coffee-powder', 'normal-coffee-powder'],
     summary:
       'Warming single-origin spice infusion steeped with crushed Knuckles cardamom, sweet Galle cinnamon, and star anise.',
     steps: [
@@ -321,8 +321,8 @@ export const RECIPES = [
     difficulty: 'Easy',
     serves: 4,
     color: '#7E9A4B',
-    image: '/images/spice-cardamom.jpg',
-    spiceIds: ['cardamom-pods', 'cinnamon-sticks', 'turmeric-powder', 'cumin-seeds'],
+    image: '/images/Rice_flour_in_bowl_8eb74e51.jpg',
+    spiceIds: ['rice-flour', 'curry-masala-powder', 'turmeric-powder-spice'],
     summary:
       'Fluffy basmati grains perfumed with toasted whole cardamom, cinnamon quills, cumin, and golden Matale turmeric.',
     steps: [
@@ -338,8 +338,8 @@ export const RECIPES = [
     difficulty: 'Easy',
     serves: 3,
     color: '#8A3B1B',
-    image: '/images/spice-garam.jpg',
-    spiceIds: ['garam-masala', 'cumin-seeds', 'coriander-powder'],
+    image: '/images/Curry_powder_and_spices_2cbbe054.jpg',
+    spiceIds: ['curry-masala-powder', 'chilli-powder', 'turmeric-powder-spice'],
     summary:
       'Crisp pan-roasted chickpeas and sweet potatoes coated in house-roasted Garam Masala and toasted coriander.',
     steps: [
@@ -355,8 +355,8 @@ export const RECIPES = [
     difficulty: 'Medium',
     serves: 4,
     color: '#5B2E1E',
-    image: '/images/spice-staranise.jpg',
-    spiceIds: ['star-anise', 'cinnamon-sticks', 'garam-masala'],
+    image: '/images/Thiriposa_powder_in_ceramic_bowl_520b712b.jpg',
+    spiceIds: ['jaffna-taste-curry-powder', 'thiriposa-powder', 'vadagam-powder'],
     summary:
       'Sweet-savory sticky glaze infused with whole star anise, true Ceylon cinnamon, and warm finishing masala.',
     steps: [
@@ -372,8 +372,8 @@ export const RECIPES = [
     difficulty: 'Easy',
     serves: 2,
     color: '#3B1A08',
-    image: '/images/spice-coffee.jpg',
-    spiceIds: ['coffee-powder', 'cardamom-pods', 'cinnamon-sticks'],
+    image: '/images/Coffee_powder_in_ceramic_bowl_7c9bd68a.jpg',
+    spiceIds: ['normal-coffee-powder', 'sukku-coffee-powder', 'masala-coffee-powder'],
     summary:
       'A silky highland coffee brewed with crushed cardamom and a hint of Ceylon cinnamon — rich, warming, and deeply aromatic.',
     steps: [

@@ -30,7 +30,20 @@ export default function Categories() {
             >
               <div style={{ aspectRatio: '4 / 3', position: 'relative', overflow: 'hidden' }}>
                 {lead && <span className="tag">{lead.origin}</span>}
-                <SpiceArt p={lead} variant="light" />
+                {lead?.image ? (
+                  <img
+                    src={lead.image}
+                    alt={lead.name}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center',
+                    }}
+                  />
+                ) : (
+                  <SpiceArt p={lead} variant="light" />
+                )}
               </div>
               <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
                 <h3 style={{ fontSize: 19 }}>{c}</h3>

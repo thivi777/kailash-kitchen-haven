@@ -73,7 +73,20 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                   {r.time} · {r.difficulty}
                 </span>
                 <span className="rating-pill">Serves {r.serves}</span>
-                <SpiceArt p={lead} color={r.color} variant="dark" />
+                {r.image ? (
+                  <img
+                    src={r.image}
+                    alt={r.name}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center',
+                    }}
+                  />
+                ) : (
+                  <SpiceArt p={spices[0]} color={r.color} variant="dark" />
+                )}
               </div>
               <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
                 <span className="eyebrow" style={{ marginBottom: 0 }}>
