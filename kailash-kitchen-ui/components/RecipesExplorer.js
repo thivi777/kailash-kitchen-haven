@@ -5,11 +5,17 @@ import SpiceArt from './SpiceArt';
 import WhatsAppLink from './WhatsAppLink';
 import { fetchRecipes } from '@/lib/api';
 import { findProduct } from '@/lib/data';
+import { useLanguage, translations } from '@/context/LanguageContext';
 
 export default function RecipesExplorer({ recipes: initialRecipes }) {
   const [recipes, setRecipes] = useState(initialRecipes);
   const [filterId, setFilterId] = useState('all');
   const [active, setActive] = useState(null);
+  const { language, mounted } = useLanguage();
+  const t = (key) => {
+    if (!mounted) return translations.en[key] || '';
+    return translations[language]?.[key] || translations.en[key] || '';
+  };
 
   useEffect(() => {
     let mounted = true;
@@ -35,11 +41,11 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
   }, [active]);
 
   const spiceFilterOptions = [
-    { id: 'all', label: 'All Recipes' },
-    { id: 'red-chili-powder', label: 'Red Chili' },
-    { id: 'turmeric-powder', label: 'Turmeric' },
-    { id: 'cinnamon-sticks', label: 'Ceylon Cinnamon' },
-    { id: 'garam-masala', label: 'Garam Masala' },
+    { id: 'all', label: 'allRecipes' },
+    { id: 'red-chili-powder', label: 'redChili' },
+    { id: 'turmeric-powder', label: 'turmericPowder' },
+    { id: 'cinnamon-sticks', label: 'ceylonCinnamon' },
+    { id: 'garam-masala', label: 'garamMasala' },
   ];
 
   const list =
@@ -57,7 +63,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
             className={'pill' + (filterId === opt.id ? ' on' : '')}
             onClick={() => setFilterId(opt.id)}
           >
-            {opt.label}
+            {t(opt.label)}
           </button>
         ))}
       </div>
@@ -90,7 +96,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
               </div>
               <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
                 <span className="eyebrow" style={{ marginBottom: 0 }}>
-                  KK Kitchen
+                  {t('kkKitchen')}
                 </span>
                 <h3 style={{ fontSize: 19 }}>{r.name}</h3>
                 <p style={{ margin: 0, fontSize: 13.5, color: 'var(--muted)', lineHeight: 1.5 }}>
@@ -112,7 +118,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                       setActive(r);
                     }}
                   >
-                    View Recipe &amp; Shop Spices →
+                    {t('viewRecipe')}
                   </button>
                 </div>
               </div>
@@ -159,7 +165,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
 
               <div>
                 <h3 style={{ fontSize: 16, margin: '0 0 12px 0', fontWeight: 700 }}>
-                  Spices used in this recipe
+                  {t('spicesUsedInRecipe')}
                 </h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {active.spiceIds.map((id) => {
@@ -192,7 +198,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                           className="pill"
                           message={`Hi KAILASH! Please share the current price for ${sp.name} (250g).`}
                         >
-                          Ask price
+                          {t('askPrice')}
                         </WhatsAppLink>
                       </div>
                     );
@@ -201,7 +207,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
               </div>
 
               <div>
-                <h3 style={{ fontSize: 16, margin: '0 0 12px 0', fontWeight: 700 }}>Method</h3>
+                <h3 style={{ fontSize: 16, margin: '0 0 12px 0', fontWeight: 700 }}>{t('method')}</h3>
                 <ol style={{ paddingLeft: 20, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {active.steps.map((step, idx) => (
                     <li key={idx} style={{ lineHeight: 1.55, fontSize: 14 }}>
@@ -219,7 +225,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                   .filter(Boolean)
                   .join(', ')} (250g packs).`}
               >
-                Ask about these spices on WhatsApp
+                {t('askAboutSpices')}
               </WhatsAppLink>
             </div>
           </div>

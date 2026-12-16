@@ -1,22 +1,25 @@
+'use client';
 import Link from 'next/link';
 import RecipesExplorer from '@/components/RecipesExplorer';
 import { RECIPES } from '@/lib/data';
-
-export const metadata = {
-  title: 'Recipes – KAILASH – Homemade Foods & Powders',
-  description: 'Everyday curries, spiced chai, and home-cooked recipes paired with KAILASH homemade masalas.',
-};
+import { useLanguage, translations } from '@/context/LanguageContext';
 
 export default function Recipes() {
+  const { language, mounted } = useLanguage();
+  const t = (key) => {
+    if (!mounted) return translations.en[key] || '';
+    return translations[language]?.[key] || translations.en[key] || '';
+  };
+
   return (
     <div className="wrap">
       <div className="crumb">
         <Link href="/">Home</Link> / <span>Recipes</span>
       </div>
       <span className="eyebrow">KAILASH</span>
-      <h1>Recipes and cooking ideas</h1>
+      <h1>{t('recipesHeading')}</h1>
       <p className="sub">
-        Everyday Sri Lankan curries, aromatic rice, and warming infusions—click any recipe to shop its exact spices.
+        {t('recipesSubheading')}
       </p>
       <RecipesExplorer recipes={RECIPES} />
     </div>
