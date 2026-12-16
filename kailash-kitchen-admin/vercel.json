@@ -1,9 +1,5 @@
 {
   "framework": "nextjs",
   "buildCommand": "npm run build",
-  "outputDirectory": ".next",
-  "env": {
-    "NEXT_PUBLIC_API_URL": "@kailash_homade_product_app_api_url",
-    "NEXT_PUBLIC_STOREFRONT_URL": "@kailash_homade_product_app_storefront_url"
-  }
+  "outputDirectory": ".next"
 }

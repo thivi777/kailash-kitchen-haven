@@ -1,11 +1,10 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
+import ProductManager from './ProductManager';
 import {
   API_BASE,
   addStaffUser,
   changePassword,
-  createProduct,
-  deleteProduct,
   fmt,
   getAlerts,
   getDiagnostics,
@@ -23,20 +22,11 @@ import {
   saveSettings,
   setToken,
   updateOrderStatus,
-  updateProduct,
 } from '@/lib/adminApi';
 
 const STATUS_OPTIONS = ['pending', 'packing', 'dispatched', 'delivered', 'cancelled'];
 const STOREFRONT_URL =
   process.env.NEXT_PUBLIC_STOREFRONT_URL || 'http://localhost:3000';
-const CATS = [
-  'Coffee Powder Collection',
-  'Spice Collection',
-  'Traditional Powder Collection',
-  'Traditional Homemade Specialities',
-  'Pickle Collection',
-];
-
 function playBeep() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -82,20 +72,6 @@ export default function AdminDashboard() {
   // Team & Password forms
   const [staffForm, setStaffForm] = useState({ name: '', username: '', password: '' });
   const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '' });
-
-  // New Product form
-  const [newProd, setNewProd] = useState({
-    name: '',
-    cat: 'Spice Collection',
-    origin: 'Home Kitchen',
-    price: '',
-    heat: 2,
-    batch: '',
-    flavorNote: '',
-    description: '',
-  });
-  const [editingId, setEditingId] = useState(null);
-  const [editDraft, setEditDraft] = useState({});
 
   useEffect(() => {
     const token = getToken();
@@ -186,49 +162,6 @@ export default function AdminDashboard() {
       setLoginError(err.message || 'Invalid username or password.');
     } finally {
       setLoggingIn(false);
-    }
-  };
-
-  const handleAddProduct = async (e) => {
-    e.preventDefault();
-    try {
-      await createProduct({
-        ...newProd,
-        price: Number(newProd.price),
-        heat: Number(newProd.heat),
-      });
-      setNewProd({
-        name: '',
-        cat: 'Spice Collection',
-        origin: 'Home Kitchen',
-        price: '',
-        heat: 2,
-        batch: '',
-        flavorNote: '',
-        description: '',
-      });
-      showToast('New product added to store!');
-      loadAll();
-    } catch (err) {
-      setError(err.message);
-    }
-  };
-
-  const handleSaveEdit = async (id) => {
-    try {
-      await updateProduct(id, {
-        name: editDraft.name,
-        price: Number(editDraft.price),
-        origin: editDraft.origin,
-        batch: editDraft.batch,
-        heat: Number(editDraft.heat),
-        flavorNote: editDraft.flavorNote,
-      });
-      setEditingId(null);
-      showToast('Product updated!');
-      loadAll();
-    } catch (err) {
-      setError(err.message);
     }
   };
 
@@ -580,195 +513,13 @@ export default function AdminDashboard() {
 
         {/* TAB 2: PRODUCTS */}
         {tab === 'products' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <form className="card" onSubmit={handleAddProduct} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <h2 style={{ fontSize: 20 }}>+ Add New Homemade Masala / Product</h2>
-              <div className="grid-4">
-                <input
-                  className="input"
-                  required
-                  placeholder="Product name (e.g. Roasted Curry Powder)"
-                  value={newProd.name}
-                  onChange={(e) => setNewProd({ ...newProd, name: e.target.value })}
-                />
-                <select
-                  className="select"
-                  value={newProd.cat}
-                  onChange={(e) => setNewProd({ ...newProd, cat: e.target.value })}
-                >
-                  {CATS.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  className="input"
-                  required
-                  type="number"
-                  min="1"
-                  placeholder="250g Price (Rs.)"
-                  value={newProd.price}
-                  onChange={(e) => setNewProd({ ...newProd, price: e.target.value })}
-                />
-                <input
-                  className="input"
-                  placeholder="Origin / Batch (e.g. Home Kitchen)"
-                  value={newProd.origin}
-                  onChange={(e) => setNewProd({ ...newProd, origin: e.target.value })}
-                />
-              </div>
-              <div className="grid-4">
-                <input
-                  className="input"
-                  placeholder="Short flavor note"
-                  value={newProd.flavorNote}
-                  onChange={(e) => setNewProd({ ...newProd, flavorNote: e.target.value })}
-                />
-                <input
-                  className="input"
-                  placeholder="Batch code (e.g. KKH-26-01)"
-                  value={newProd.batch}
-                  onChange={(e) => setNewProd({ ...newProd, batch: e.target.value })}
-                />
-                <select
-                  className="select"
-                  value={newProd.heat}
-                  onChange={(e) => setNewProd({ ...newProd, heat: Number(e.target.value) })}
-                >
-                  <option value={1}>Heat 1 (Mild)</option>
-                  <option value={2}>Heat 2 (Gentle)</option>
-                  <option value={3}>Heat 3 (Medium)</option>
-                  <option value={4}>Heat 4 (Hot)</option>
-                  <option value={5}>Heat 5 (Fiery)</option>
-                </select>
-                <button type="submit" className="btn" style={{ justifyContent: 'center' }}>
-                  Add Product
-                </button>
-              </div>
-            </form>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {products.map((p) => {
-                const isEditing = editingId === p.id;
-                return (
-                  <div key={p.id} className="card">
-                    {isEditing ? (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                        <div className="grid-4">
-                          <input
-                            className="input"
-                            value={editDraft.name}
-                            onChange={(e) => setEditDraft({ ...editDraft, name: e.target.value })}
-                          />
-                          <input
-                            className="input"
-                            type="number"
-                            value={editDraft.price}
-                            onChange={(e) => setEditDraft({ ...editDraft, price: e.target.value })}
-                          />
-                          <input
-                            className="input"
-                            value={editDraft.origin}
-                            onChange={(e) => setEditDraft({ ...editDraft, origin: e.target.value })}
-                          />
-                          <input
-                            className="input"
-                            value={editDraft.batch}
-                            onChange={(e) => setEditDraft({ ...editDraft, batch: e.target.value })}
-                          />
-                        </div>
-                        <input
-                          className="input"
-                          value={editDraft.flavorNote}
-                          onChange={(e) => setEditDraft({ ...editDraft, flavorNote: e.target.value })}
-                        />
-                        <div style={{ display: 'flex', gap: 8 }}>
-                          <button type="button" className="btn" onClick={() => handleSaveEdit(p.id)}>
-                            Save Changes
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-outline"
-                            onClick={() => setEditingId(null)}
-                          >
-                            Cancel
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="row">
-                        <div>
-                          <strong style={{ fontSize: 16.5 }}>{p.name}</strong>{' '}
-                          <span
-                            className="badge"
-                            style={{
-                              background: p.inStock === false ? '#FDECEC' : '#EBF7EE',
-                              color: p.inStock === false ? '#B3261E' : '#2F6B3B',
-                              marginLeft: 6,
-                            }}
-                          >
-                            {p.inStock === false ? 'Out of Stock' : 'In Stock'}
-                          </span>
-                          <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 3 }}>
-                            {p.cat} · {p.origin} · Batch {p.batch} · Heat {p.heat}/5
-                          </div>
-                        </div>
-
-                        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                          <strong className="tabular" style={{ fontSize: 16 }}>
-                            {fmt(p.price)} / 250g
-                          </strong>
-                          <button
-                            type="button"
-                            className="btn btn-outline"
-                            style={{ padding: '7px 12px', fontSize: 13 }}
-                            onClick={() => {
-                              setEditingId(p.id);
-                              setEditDraft({
-                                name: p.name,
-                                price: p.price,
-                                origin: p.origin,
-                                batch: p.batch,
-                                heat: p.heat,
-                                flavorNote: p.flavorNote,
-                              });
-                            }}
-                          >
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-outline"
-                            style={{ padding: '7px 12px', fontSize: 13 }}
-                            onClick={async () => {
-                              await updateProduct(p.id, { inStock: p.inStock === false });
-                              showToast(`${p.name} stock updated`);
-                              loadAll();
-                            }}
-                          >
-                            {p.inStock === false ? 'Mark In Stock' : 'Mark Out of Stock'}
-                          </button>
-                          <button
-                            type="button"
-                            className="btn"
-                            style={{ padding: '7px 12px', fontSize: 13, background: '#B3261E' }}
-                            onClick={async () => {
-                              await deleteProduct(p.id);
-                              showToast(`Deleted ${p.name}`);
-                              loadAll();
-                            }}
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <ProductManager
+            products={products}
+            onRefresh={loadAll}
+            onToast={showToast}
+            onError={setError}
+            storefrontUrl={STOREFRONT_URL}
+          />
         )}
 
         {/* TAB 3: WHATSAPP & STORE SETTINGS */}

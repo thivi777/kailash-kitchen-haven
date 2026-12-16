@@ -132,6 +132,13 @@ router.put('/products/:id', requireAdmin, async (req, res, next) => {
       if (idx === -1) return store;
 
       const cur = store.products[idx];
+      const nextName = body.name !== undefined ? String(body.name).trim() : cur.name;
+      if (!nextName) {
+        throw Object.assign(new Error('Product name is required.'), { status: 400 });
+      }
+      if (body.cat !== undefined && !CATS.includes(body.cat)) {
+        throw Object.assign(new Error('Choose a valid product category.'), { status: 400 });
+      }
       const nextPrice =
         body.price !== undefined ? Math.round(Number(body.price)) : cur.price;
       if (!Number.isFinite(nextPrice) || nextPrice <= 0) {
@@ -140,10 +147,14 @@ router.put('/products/:id', requireAdmin, async (req, res, next) => {
 
       updatedProduct = {
         ...cur,
-        ...(body.name !== undefined ? { name: String(body.name).trim() } : {}),
-        ...(body.cat !== undefined ? { cat: String(body.cat) } : {}),
+        name: nextName,
+        ...(body.cat !== undefined ? { cat: body.cat } : {}),
         ...(body.origin !== undefined ? { origin: String(body.origin).trim() } : {}),
         ...(body.form !== undefined ? { form: String(body.form) } : {}),
+        ...(body.image !== undefined
+          ? { image: body.image ? String(body.image).trim() : null }
+          : {}),
+        ...(body.color !== undefined ? { color: String(body.color) } : {}),
         ...(body.price !== undefined ? { price: nextPrice } : {}),
         ...(body.heat !== undefined
           ? { heat: Math.max(1, Math.min(5, Number(body.heat) || 1)) }
@@ -155,6 +166,7 @@ router.put('/products/:id', requireAdmin, async (req, res, next) => {
         ...(body.description !== undefined
           ? { description: String(body.description).trim() }
           : {}),
+        ...(body.storage !== undefined ? { storage: String(body.storage).trim() } : {}),
         ...(body.inStock !== undefined ? { inStock: Boolean(body.inStock) } : {}),
         ...(body.uses !== undefined
           ? {
