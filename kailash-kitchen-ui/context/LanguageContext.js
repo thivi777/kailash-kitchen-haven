@@ -50,11 +50,11 @@ export const translations = {
     contact: 'WhatsApp இல் எங்களை தொடர்பு கொள்ளவும்',
     ourStory: 'எங்கள் கதை',
     // Categories (Tamil)
-    'Coffee Powder Collection': 'காபி பொடி சேகரணை',
-    'Spice Collection': 'மசாலா சேகரணை',
-    'Traditional Powder Collection': 'பாரம்பரிய பொடி சேகரணை',
+    'Coffee Powder Collection': 'காபி பொடி தொகுப்பு',
+    'Spice Collection': 'மசாலா தொகுப்பு',
+    'Traditional Powder Collection': 'பாரம்பரிய பொடி தொகுப்பு',
     'Traditional Homemade Specialities': 'பாரம்பரிய வீட்டுப் சிறப்புக்கள்',
-    'Pickle Collection': 'ஊறுகாய் சேகரணை',
+    'Pickle Collection': 'ஊறுகாய் தொகுப்பு',
     // Category descriptions (Tamil)
     'cat_Coffee Powder Collection': 'சிறந்த வறுத்த செயிலோன் காபி பொடி மசாலா கலவையுடன்',
     'cat_Spice Collection': 'தினசரி சமையலுக்கான தூய, ஜீவন்த மசாலா கலவைகள்',
