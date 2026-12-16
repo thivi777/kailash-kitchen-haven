@@ -15,6 +15,17 @@ export const translations = {
     whatsapp: 'WhatsApp us',
     contact: 'Contact us on WhatsApp',
     ourStory: 'Our Story',
+    // Product names (English)
+    'normal-coffee-powder': 'Normal Coffee Powder',
+    'sukku-coffee-powder': 'Sukku Coffee Powder',
+    'masala-coffee-powder': 'Masala Coffee Powder',
+    'chilli-powder': 'Chilli Powder',
+    'turmeric-powder-spice': 'Turmeric Powder',
+    'jaffna-taste-curry-powder': 'Jaffna Taste Curry Powder',
+    'thiriposa-powder': 'Thiriposa Powder',
+    'rice-flour': 'Rice Flour',
+    'vadagam-powder': 'Vadagam',
+    'pickles-mixed': 'Homemade Pickles',
   },
   ta: {
     home: 'முகப்பு',
@@ -26,6 +37,17 @@ export const translations = {
     whatsapp: 'WhatsApp',
     contact: 'WhatsApp இல் எங்களை தொடர்பு கொள்ளவும்',
     ourStory: 'எங்கள் கதை',
+    // Product names (Tamil)
+    'normal-coffee-powder': 'சாதாரண காபி பொடி',
+    'sukku-coffee-powder': 'சுக்கு காபி பொடி',
+    'masala-coffee-powder': 'மசாலா காபி பொடி',
+    'chilli-powder': 'மிளகாய் பொடி',
+    'turmeric-powder-spice': 'மஞ்சள் பொடி',
+    'jaffna-taste-curry-powder': 'யாழ்ப்பாண சுவை கறிபொடி',
+    'thiriposa-powder': 'திரிபொசா பொடி',
+    'rice-flour': 'அரிசி மாவு',
+    'vadagam-powder': 'வடையம்',
+    'pickles-mixed': 'வீட்டில் செய்த ஊறுகாய்',
   },
 };
 
