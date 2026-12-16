@@ -155,14 +155,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Explore Our Spice Collection (Cream, 8 Columns) */}
+      {/* 2. Explore Our Product Collection (Cream, 8 Columns) */}
       <section className="section-cream">
         <div className="container">
           <div className="section-head-center">
             <h2>
-              Explore Our <span className="accent-crimson">Spice Collection</span>
+              Explore Our <span className="accent-crimson">Product Collection</span>
             </h2>
-            <p>A wide range of pure and aromatic spices for every kitchen.</p>
+            <p>A wide range of pure and aromatic powders, coffee, pickles & spices for every kitchen.</p>
           </div>
 
           <div className="collection-grid">
