@@ -37,6 +37,8 @@
 html {
   scroll-behavior: smooth;
   scrollbar-width: none;
+  /* Allow zoom but maintain responsive design */
+  font-size: 16px;
 }
 
 html::-webkit-scrollbar {
@@ -46,11 +48,15 @@ html::-webkit-scrollbar {
 body {
   margin: 0;
   font-family: var(--f-body), system-ui, -apple-system, sans-serif;
-  font-size: 15px;
+  font-size: clamp(14px, 2vw, 16px);
   line-height: 1.55;
   background: var(--cream);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  /* Ensure body takes full viewport width */
+  width: 100%;
+  overflow-x: hidden;
+  position: relative;
 }
 
 h1, h2, h3, h4 {
@@ -86,6 +92,9 @@ button, input, select {
   max-width: 1220px;
   margin: 0 auto;
   padding-inline: clamp(16px, 4vw, 48px);
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 /* Header (Dark Mahogany) */
@@ -96,6 +105,8 @@ button, input, select {
   position: sticky;
   top: 0;
   z-index: 40;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 .nav-inner {
@@ -924,6 +935,8 @@ button, input, select {
 /* Shared Inner Page Utilities */
 main {
   min-height: 62vh;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 .wrap {
@@ -1474,6 +1487,21 @@ main {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .nav-links {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .collection-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .nav-links {
+    display: none;
+  }
+  .menu-btn {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1508,6 +1536,10 @@ main {
   .pills-scroll::-webkit-scrollbar {
     display: none;
   }
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -1520,10 +1552,10 @@ main {
     height: 34px;
   }
   .collection-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
   .grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 12px;
   }
   .trust-strip-grid {
@@ -1535,6 +1567,30 @@ main {
   .newsletter-input {
     min-width: 0;
     width: 100%;
+  }
+  .nav-links {
+    display: none;
+  }
+  .nav-icons > .btn-gold {
+    display: none;
+  }
+  .menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 420px) {
+  .logo-title {
+    font-size: 11px;
+  }
+  .hero-title {
+    font-size: clamp(24px, 5vw, 36px);
+  }
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-icons {
+    gap: 8px;
   }
 }
 
