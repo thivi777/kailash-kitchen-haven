@@ -151,7 +151,7 @@ export const PRODUCTS = [
   },
   {
     id: 'thiriposa-powder',
-    name: 'Thiriposa Powder',
+    name: 'Pori Arisi Maa (Roasted Rice Flour)',
     cat: 'Traditional Powder Collection',
     origin: 'Kandy',
     form: 'blend',

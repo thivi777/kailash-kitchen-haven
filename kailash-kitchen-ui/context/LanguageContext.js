@@ -1,4 +1,4 @@
-'use client';
+('use client';
 
 import { createContext, useContext, useState, useEffect } from 'react';
 
@@ -45,7 +45,7 @@ export const translations = {
     'curryMasalaPowder': 'Curry Masala Powder',
     'jaffnaTasteCurryPowder': 'Jaffna Taste Curry Powder',
     'traditionalProducts': 'Traditional Products',
-    'thiriposa': 'Thiriposa Powder (Pori Rice Flour)',
+    'thiriposa': 'Pori Arisi Maa (Roasted Rice Flour)',
     'riceFlour': 'Rice Flour',
     'vadagam': 'Vadagam',
     'homemadeSpecialities': 'Homemade Specialities',
@@ -73,7 +73,7 @@ export const translations = {
     'chilli-powder': 'Chilli Powder',
     'turmeric-powder-spice': 'Turmeric Powder',
     'jaffna-taste-curry-powder': 'Jaffna Taste Curry Powder',
-    'thiriposa-powder': 'Thiriposa Powder',
+    'thiriposa-powder': 'Pori Arisi Maa (Roasted Rice Flour)',
     'rice-flour': 'Rice Flour',
     'vadagam-powder': 'Vadagam',
     'pickles-mixed': 'Homemade Pickles',
@@ -118,7 +118,7 @@ export const translations = {
     'curryMasalaPowder': 'கறிபொடி',
     'jaffnaTasteCurryPowder': 'யாழ்ப்பாண சுவை கறிபொடி',
     'traditionalProducts': 'பாரம்பரிய பொருட்கள்',
-    'thiriposa': 'பொரி அரிசி மா (Thiriposa Powder)',
+    'thiriposa': 'பொரி அரிசி மா (Roasted Rice Flour)',
     'riceFlour': 'அரிசி மாவு',
     'vadagam': 'வடையம்',
     'homemadeSpecialities': 'வீட்டுப் சிறப்புக்கள்',
@@ -146,7 +146,7 @@ export const translations = {
     'chilli-powder': 'மிளகாய் பொடி',
     'turmeric-powder-spice': 'மஞ்சள் பொடி',
     'jaffna-taste-curry-powder': 'யாழ்ப்பாண சுவை கறிபொடி',
-    'thiriposa-powder': 'திரிபொசா பொடி',
+    'thiriposa-powder': 'பொரி அரிசி மா (Roasted Rice Flour)',
     'rice-flour': 'அரிசி மாவு',
     'vadagam-powder': 'வடையம்',
     'pickles-mixed': 'வீட்டில் செய்த ஊறுகாய்',
