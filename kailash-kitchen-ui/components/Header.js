@@ -19,7 +19,10 @@ export default function Header() {
   const [catDropdownOpen, setCatDropdownOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const { language, switchLanguage, mounted } = useLanguage();
-  const t = (key) => translations[language][key] || translations.en[key];
+  const t = (key) => {
+    if (!mounted) return translations.en[key] || '';
+    return translations[language]?.[key] || translations.en[key] || '';
+  };
 
   useEffect(() => {
     setMobileOpen(false);

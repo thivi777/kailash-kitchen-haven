@@ -4,7 +4,10 @@ import { useLanguage, translations } from '@/context/LanguageContext';
 
 export default function About() {
   const { language, mounted } = useLanguage();
-  const t = (key) => translations[language]?.[key] || translations.en[key];
+  const t = (key) => {
+    if (!mounted) return translations.en[key] || '';
+    return translations[language]?.[key] || translations.en[key] || '';
+  };
 
   if (!mounted) {
     return <div className="wrap"><p>Loading...</p></div>;
