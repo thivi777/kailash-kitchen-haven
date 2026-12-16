@@ -29,7 +29,6 @@ export default function Categories() {
               href={`/shop?cat=${encodeURIComponent(c)}`}
             >
               <div style={{ aspectRatio: '4 / 3', position: 'relative', overflow: 'hidden' }}>
-                {lead && <span className="tag">{lead.origin}</span>}
                 {lead?.image ? (
                   <img
                     src={lead.image}
