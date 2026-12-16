@@ -43,6 +43,7 @@ export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
   const wheelLocked = useRef(false);
   const touchStartX = useRef(null);
+  // Force rebuild
 
   useEffect(() => {
     const timer = window.setInterval(() => {
