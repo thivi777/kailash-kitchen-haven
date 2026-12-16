@@ -121,6 +121,8 @@ export default function Header() {
                           borderRadius: 8,
                           padding: '8px 0',
                           minWidth: '240px',
+                          maxHeight: '400px',
+                          overflow: 'auto',
                           boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
                           zIndex: 1000,
                         }}
@@ -133,10 +135,9 @@ export default function Header() {
                             padding: '10px 16px',
                             color: 'var(--text-light)',
                             textDecoration: 'none',
-                            borderBottom: '1px solid rgba(255,255,255,0.1)',
                           }}
                         >
-                          View All Categories
+                          {t('categories-heading')}
                         </Link>
                       </div>
                     )}
@@ -214,6 +215,8 @@ export default function Header() {
                     borderRadius: 8,
                     padding: '8px 0',
                     minWidth: '180px',
+                    maxHeight: '300px',
+                    overflow: 'auto',
                     boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
                     zIndex: 1000,
                   }}
