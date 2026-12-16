@@ -211,7 +211,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                 <ol style={{ paddingLeft: 20, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {active.steps.map((step, idx) => (
                     <li key={idx} style={{ lineHeight: 1.55, fontSize: 14 }}>
-                      {step}
+                      {t(`recipe_${active.id}_step_${idx}`) || step}
                     </li>
                   ))}
                 </ol>
