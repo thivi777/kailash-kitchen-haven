@@ -155,7 +155,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Explore Our Product Collection (Cream, 8 Columns) */}
+      {/* 2. Explore Our Product Collection (Cream, All Products Grid) */}
       <section className="section-cream">
         <div className="container">
           <div className="section-head-center">
@@ -166,21 +166,18 @@ export default function Home() {
           </div>
 
           <div className="collection-grid">
-            {CATS.map((cat) => {
-              const p = PRODUCTS.find((item) => item.cat === cat);
-              return (
-                <Link
-                  key={cat}
-                  href={`/shop?cat=${encodeURIComponent(cat)}`}
-                  className="collection-card"
-                >
-                  <div className="collection-thumb">
-                    <SpiceArt p={p} variant="light" />
-                  </div>
-                  <span className="collection-label">{cat}</span>
-                </Link>
-              );
-            })}
+            {PRODUCTS.map((p) => (
+              <Link
+                key={p.id}
+                href={`/product/${p.id}`}
+                className="collection-card"
+              >
+                <div className="collection-thumb">
+                  <SpiceArt p={p} variant="light" />
+                </div>
+                <span className="collection-label">{p.name}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
