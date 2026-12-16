@@ -123,26 +123,30 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
 
       {active && (
         <div
-          className="backdrop backdrop-center"
+          className="backdrop"
+          style={{ justifyContent: 'flex-end' }}
           onClick={() => setActive(null)}
         >
           <div
-            className="modal"
+            className="drawer drawer-right"
             role="dialog"
             aria-modal="true"
             aria-label={active.name}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="row" style={{ alignItems: 'flex-start', marginBottom: 12 }}>
+            <div
+              className="drawer-head"
+              style={{ background: 'var(--mahogany)', borderBottomColor: 'var(--line-dark)' }}
+            >
               <div>
-                <span className="eyebrow" style={{ marginBottom: 4 }}>
+                <span className="eyebrow" style={{ marginBottom: 4, display: 'block' }}>
                   {active.time} · {active.difficulty} · Serves {active.serves}
                 </span>
-                <h2 style={{ fontSize: 28 }}>{active.name}</h2>
+                <h2 style={{ fontSize: 22, margin: 0 }}>{active.name}</h2>
               </div>
               <button
                 type="button"
-                className="icon-btn-close"
+                className="nav-icon-btn"
                 aria-label="Close recipe"
                 onClick={() => setActive(null)}
               >
@@ -150,61 +154,66 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
               </button>
             </div>
 
-            <p style={{ color: 'var(--muted)', marginTop: 0 }}>{active.summary}</p>
+            <div className="drawer-body" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <p style={{ color: 'var(--muted)', margin: 0 }}>{active.summary}</p>
 
-            <h3 style={{ fontSize: 18, margin: '24px 0 10px' }}>
-              Spices used in this recipe
-            </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {active.spiceIds.map((id) => {
-                const sp = findProduct(id);
-                if (!sp) return null;
-                return (
-                  <div
-                    key={sp.id}
-                    className="row"
-                    style={{
-                      padding: '10px 14px',
-                      background: 'var(--cream)',
-                      border: '1px solid var(--line-light)',
-                      borderRadius: 10,
-                    }}
-                  >
-                    <div>
-                      <Link
-                        href={`/product/${sp.id}`}
-                        style={{ fontWeight: 700, textDecoration: 'none' }}
+              <div>
+                <h3 style={{ fontSize: 16, margin: '0 0 12px 0', fontWeight: 700 }}>
+                  Spices used in this recipe
+                </h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {active.spiceIds.map((id) => {
+                    const sp = findProduct(id);
+                    if (!sp) return null;
+                    return (
+                      <div
+                        key={sp.id}
+                        className="row"
+                        style={{
+                          padding: '10px 14px',
+                          background: 'var(--cream)',
+                          border: '1px solid var(--line-light)',
+                          borderRadius: 10,
+                          gap: 10,
+                        }}
                       >
-                        {sp.name}
-                      </Link>
-                      <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>
-                        {sp.origin} · 250g pack
+                        <div style={{ flex: 1 }}>
+                          <Link
+                            href={`/product/${sp.id}`}
+                            style={{ fontWeight: 700, textDecoration: 'none' }}
+                          >
+                            {sp.name}
+                          </Link>
+                          <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>
+                            {sp.origin} · 250g pack
+                          </div>
+                        </div>
+                        <WhatsAppLink
+                          className="pill"
+                          message={`Hi KAILASH! Please share the current price for ${sp.name} (250g).`}
+                        >
+                          Ask price
+                        </WhatsAppLink>
                       </div>
-                    </div>
-                    <WhatsAppLink
-                      className="pill"
-                      message={`Hi KAILASH! Please share the current price for ${sp.name} (250g).`}
-                    >
-                      Ask price
-                    </WhatsAppLink>
-                  </div>
-                );
-              })}
-            </div>
+                    );
+                  })}
+                </div>
+              </div>
 
-            <h3 style={{ fontSize: 18, margin: '20px 0 10px' }}>Method</h3>
-            <ol style={{ paddingLeft: 20, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {active.steps.map((step, idx) => (
-                <li key={idx} style={{ lineHeight: 1.55 }}>
-                  {step}
-                </li>
-              ))}
-            </ol>
+              <div>
+                <h3 style={{ fontSize: 16, margin: '0 0 12px 0', fontWeight: 700 }}>Method</h3>
+                <ol style={{ paddingLeft: 20, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {active.steps.map((step, idx) => (
+                    <li key={idx} style={{ lineHeight: 1.55, fontSize: 14 }}>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </div>
 
-            <div className="row" style={{ marginTop: 22 }}>
               <WhatsAppLink
                 className="btn"
-                style={{ flex: 1 }}
+                style={{ marginTop: 'auto' }}
                 message={`Hi KAILASH! Please share the current prices for the spices used in ${active.name}: ${active.spiceIds
                   .map((id) => findProduct(id)?.name)
                   .filter(Boolean)
