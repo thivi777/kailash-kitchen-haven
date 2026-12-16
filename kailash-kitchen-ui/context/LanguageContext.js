@@ -146,6 +146,19 @@ export const translations = {
     'recipesTitlePart2': 'Cooking Ideas',
     'recipesDesc': 'Discover delicious recipes, kitchen tips, and new ways to use your favorite spices.',
     'exploreRecipes': 'Explore Recipes →',
+    // Recipe Translations (English)
+    'recipe_slow-star-anise-braise_name': 'Star Anise & Cinnamon Spiced Tamarind Glaze',
+    'recipe_slow-star-anise-braise_summary': 'Sweet-savory sticky glaze infused with whole star anise, true Ceylon cinnamon, and warm finishing masala.',
+    'recipe_ceylon-coffee-cardamom_name': 'Nuwara Eliya Coffee & Cardamom Brew',
+    'recipe_ceylon-coffee-cardamom_summary': 'A silky highland coffee brewed with crushed cardamom and a hint of Ceylon cinnamon — rich, warming, and deeply aromatic.',
+    'recipe_jaffna-red-chili-curry_name': 'Jaffna Red Chili & Roasted Coriander Curry',
+    'recipe_jaffna-red-chili-curry_summary': 'A deeply aromatic northern-style coconut curry balanced with toasted coriander, vivid turmeric, and fiery Jaffna chilli.',
+    'recipe_golden-turmeric-dhal_name': 'Golden Matale Turmeric & Tempered Cumin Dhal',
+    'recipe_golden-turmeric-dhal_summary': 'Silky red lentils simmered in turmeric and coconut milk, finished with crackling cumin seeds and crushed chili.',
+    'recipe_highland-chai_name': 'Highland Cardamom & Ceylon Cinnamon Chai',
+    'recipe_highland-chai_summary': 'Warming single-origin spice infusion steeped with crushed Knuckles cardamom, sweet Galle cinnamon, and star anise.',
+    'recipe_fragrant-rice_name': 'Fragrant Spiced Yellow & Whole-Spice Rice',
+    'recipe_fragrant-rice_summary': 'Fluffy basmati grains perfumed with toasted whole cardamom, cinnamon quills, cumin, and golden Matale turmeric.',
     home: 'முகப்பு',
     shop: 'கடை',
     categories: 'வகைகள்',
@@ -285,11 +298,23 @@ export const translations = {
     'recipesTitlePart2': 'சமையல் ஐடியாக்கள்',
     'recipesDesc': 'சுவையான சமையல்கள், சமையலறை குறிப்புகள், மற்றும் உங்கள் பிரியமான மசாலாக்களை பயன்படுத்தும் புதிய வழிகளை கண்டுபிடிக்கவும்.',
     'exploreRecipes': 'சமையல்களை ஆராய்க →',
-  const [language, setLanguage] = useState('en');
-  const [mounted, setMounted] = useState(false);
+    // Recipe Translations (Tamil)
+    'recipe_slow-star-anise-braise_name': 'விண்மீன் அனிஸ் & பட்டை மசாலா தாமிரிண்டு மழை',
+    'recipe_slow-star-anise-braise_summary': 'முழு விண்மீன் அனிஸ், உண்மையான செயிலோன் பட்டை, மற்றும் வெப்பம் தரும் மசாலாவுடன் நிரப்பப்பட்ட இனிய-கருவிய ஒட்டும் மழை.',
+    'recipe_ceylon-coffee-cardamom_name': 'நுவரா எலியா காபி & ஏலக்காய் நீர்',
+    'recipe_ceylon-coffee-cardamom_summary': 'நசுக்கப்பட்ட ஏலக்காய் மற்றும் செயிலோன் பட்டையின் ஒரு சிறிய குறிப்புடன் பொங்கும் மென்மையான மலைநாட்டு காபி — வசந்தம், வெப்பம் தரும், மற்றும் ஆழ்ந்த நறுமண.',
+    'recipe_jaffna-red-chili-curry_name': 'யாழ்ப்பாண சிவப்பு மிளகாய் & வறுத்த கொத்தமல்லி கறி',
+    'recipe_jaffna-red-chili-curry_summary': 'வறுத்த கொத்தமல்லி, ஜீவன்த மஞ்சள், மற்றும் தீயான யாழ்ப்பாண மிளகாயுடன் சமநிலைப்படுத்தப்பட்ட ஆழ்ந்த நறுமண வடக்கு-பாணி தேங்காய் கறி.',
+    'recipe_golden-turmeric-dhal_name': 'தங்க மாத்தளை மஞ்சள் & தாலிக்கப்பட்ட சீரகம் பருப்பு',
+    'recipe_golden-turmeric-dhal_summary': 'மஞ்சள் மற்றும் தேங்காய் பாலில் வேகவைக்கப்பட்ட மென்மையான சிவப்பு பருப்பு, நொறுக்கிய சீரகம் விதைகள் மற்றும் நசுக்கப்பட்ட மிளகாயுடன் முடிக்கப்பட்டது.',
+    'recipe_highland-chai_name': 'மலைநாட்டு ஏலக்காய் & செயிலோன் பட்டை சாய்',
+    'recipe_highland-chai_summary': 'நசுக்கப்பட்ட நக்கிள்ஸ் ஏலக்காய், இனிப்பு காலி பட்டை, மற்றும் விண்மீன் அனிஸுடன் ஊறவைக்கப்பட்ட வெப்பம் தரும் ஒற்றை-தோற்றம் மசாலா நீர்.',
+    'recipe_fragrant-rice_name': 'நறுமண மசாலா மஞ்சள் & முழு-மசாலா அரிசி',
+    'recipe_fragrant-rice_summary': 'வறுத்த முழு ஏலக்காய், பட்டை குச்சிகள், சீரகம், மற்றும் தங்க மாத்தளை மஞ்சளுடன் நறுமணம் செய்யப்பட்ட மென்மையான பாசுமதி தானியங்கள்.',
+  },
+};
 
-  useEffect(() => {
-    // Load language from localStorage on mount
+export function LanguageProvider({ children}) {
     const saved = localStorage.getItem('kailash-language') || 'en';
     setLanguage(saved);
     setMounted(true);

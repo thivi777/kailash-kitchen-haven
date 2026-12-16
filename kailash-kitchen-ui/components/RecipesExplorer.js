@@ -98,14 +98,14 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                 <span className="eyebrow" style={{ marginBottom: 0 }}>
                   {t('kkKitchen')}
                 </span>
-                <h3 style={{ fontSize: 19 }}>{r.name}</h3>
+                <h3 style={{ fontSize: 19 }}>{t(`recipe_${r.id}_name`) || r.name}</h3>
                 <p style={{ margin: 0, fontSize: 13.5, color: 'var(--muted)', lineHeight: 1.5 }}>
-                  {r.summary}
+                  {t(`recipe_${r.id}_summary`) || r.summary}
                 </p>
                 <div className="use-tags">
                   {spices.map((s) => (
                     <span key={s.id} className="use-tag">
-                      {s.name}
+                      {t(s.id) || s.name}
                     </span>
                   ))}
                 </div>
@@ -148,7 +148,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                 <span className="eyebrow" style={{ marginBottom: 4, display: 'block' }}>
                   {active.time} · {active.difficulty} · Serves {active.serves}
                 </span>
-                <h2 style={{ fontSize: 22, margin: 0 }}>{active.name}</h2>
+                <h2 style={{ fontSize: 22, margin: 0 }}>{t(`recipe_${active.id}_name`) || active.name}</h2>
               </div>
               <button
                 type="button"
@@ -161,7 +161,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
             </div>
 
             <div className="drawer-body" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <p style={{ color: 'var(--muted)', margin: 0 }}>{active.summary}</p>
+              <p style={{ color: 'var(--muted)', margin: 0 }}>{t(`recipe_${active.id}_summary`) || active.summary}</p>
 
               <div>
                 <h3 style={{ fontSize: 16, margin: '0 0 12px 0', fontWeight: 700 }}>
@@ -188,7 +188,7 @@ export default function RecipesExplorer({ recipes: initialRecipes }) {
                             href={`/product/${sp.id}`}
                             style={{ fontWeight: 700, textDecoration: 'none' }}
                           >
-                            {sp.name}
+                            {t(sp.id) || sp.name}
                           </Link>
                           <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>
                             {sp.origin} · 250g pack
