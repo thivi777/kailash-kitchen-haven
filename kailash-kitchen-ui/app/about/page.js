@@ -5,27 +5,16 @@ export const metadata = {
   description: 'How KAILASH prepares and packs homemade foods and powders in small batches.',
 };
 
-const STEPS = [
-  [
-    '01',
-    'Farm sourced',
-    'We buy directly from smallholder spice gardens across Matale, Kandy, Galle, and Jaffna—paying fair farm-gate prices without middlemen.',
-  ],
-  [
-    '02',
-    'Naturally sun-dried',
-    'Roots, pods, and chilies are slow-cured on raised mats under tropical sun and milled in small cool batches to protect volatile oils.',
-  ],
-  [
-    '03',
-    'Lab tested',
-    'Every harvest batch is screened for moisture levels, essential oil strength, and zero artificial dyes or adulterants.',
-  ],
-  [
-    '04',
-    'Packed fresh',
-    'Sealed in UV-safe, airtight pouches and jars within days of grinding so the aroma hits you the moment you open the lid.',
-  ],
+export const metadata = {
+  title: 'Our Story – KAILASH – Homemade Foods & Powders',
+  description: 'Traditional flavours, made with love. Discover how KAILASH brings homemade goodness to your kitchen.',
+};
+
+const PROMISES = [
+  ['Homemade with Care', 'We give attention to every product we prepare.'],
+  ['Traditional Taste', 'We celebrate the familiar flavours and food traditions we love.'],
+  ['Quality and Freshness', 'We aim to deliver products with care, maintaining their quality and freshness.'],
+  ['Made with Love', 'Every product reflects our passion for homemade goodness.'],
 ];
 
 export default function About() {
@@ -35,57 +24,123 @@ export default function About() {
         <Link href="/">Home</Link> / <span>Our Story</span>
       </div>
 
-      <div className="story-grid" style={{ marginBottom: 56 }}>
-        <div>
-          <span className="eyebrow">Our Story · Homemade in Small Batches</span>
-          <h1 style={{ fontSize: 'clamp(32px, 4.2vw, 48px)', lineHeight: 1.08, marginBottom: 16 }}>
-            Homemade in our kitchen, for yours.
-          </h1>
-          <p className="story-copy">
-            KAILASH began with a simple promise: every homemade product is
-            ground and packed in small batches at home, never left sitting on
-            warehouse shelves. Using trusted whole ingredients, we preserve the
-            natural aroma, colour, and freshness in every jar.
-          </p>
-          <Link className="btn-crimson" href="/shop">
-            Explore the Spice Shelf →
-          </Link>
-        </div>
-
-        <div className="story-photo-wrap">
+      {/* Hero Section with Image */}
+      <div style={{ marginBottom: 56 }}>
+        <div style={{ borderRadius: 24, overflow: 'hidden', marginBottom: 32, boxShadow: '0 18px 36px rgba(36, 8, 8, 0.12)' }}>
           <img
-            src="/images/farm-harvest.jpg"
-            alt="Lush Sri Lankan spice garden in Matale with harvested cinnamon and reed baskets"
+            src="/images/Pickle_jar_with_spices_6b8e3ae6.jpg"
+            alt="KAILASH Homemade Products - Traditional Flavours Made with Love"
+            style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
           />
         </div>
       </div>
 
-      <section id="process" style={{ marginTop: 48 }}>
-        <span className="eyebrow">How We Work</span>
-        <h2 style={{ fontSize: 'clamp(26px, 3.2vw, 34px)', marginBottom: 24 }}>
-          From farm to your kitchen
+      {/* Story Section */}
+      <section style={{ marginBottom: 56 }}>
+        <span className="eyebrow">Our Story · Homemade with Love</span>
+        <h1 style={{ fontSize: 'clamp(32px, 4.2vw, 48px)', lineHeight: 1.08, marginBottom: 24 }}>
+          Traditional flavours, made with love for your home.
+        </h1>
+        
+        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 20 }}>
+            Welcome to <strong>KAILASH HOMEMADE PRODUCTS</strong>!
+          </p>
+          
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 20 }}>
+            We believe that every meal becomes special with the right taste and traditional flavours. KAILASH was created with a passion for bringing homemade goodness and familiar Sri Lankan flavours to your kitchen.
+          </p>
+
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 20 }}>
+            From aromatic coffee powders and traditional spice blends to nutritious powders, rice flour, vadagam and delicious homemade pickles, we offer a variety of products prepared with care.
+          </p>
+
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink)', marginBottom: 32, fontWeight: 600 }}>
+            Our aim is simple: to bring quality, freshness and authentic taste to every home.
+          </p>
+
+          <Link className="btn-crimson" href="/shop">
+            Explore Our Products →
+          </Link>
+        </div>
+      </section>
+
+      {/* Our Promise Section */}
+      <section id="promise" style={{ marginTop: 56, marginBottom: 56 }}>
+        <span className="eyebrow">Our Commitment</span>
+        <h2 style={{ fontSize: 'clamp(26px, 3.2vw, 34px)', marginBottom: 32 }}>
+          Our Promise
         </h2>
         <div className="grid-4">
-          {STEPS.map(([num, title, desc]) => (
+          {PROMISES.map(([title, desc]) => (
             <div key={title} className="card" style={{ padding: 20, gap: 10 }}>
-              <span
-                className="tabular"
-                style={{
-                  fontFamily: 'var(--f-display), Georgia, serif',
-                  fontSize: 28,
-                  fontWeight: 700,
-                  color: 'var(--crimson)',
-                }}
-              >
-                {num}
-              </span>
-              <h3 style={{ fontSize: 19 }}>{title}</h3>
+              <h3 style={{ fontSize: 18, marginBottom: 8 }}>{title}</h3>
               <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6, fontSize: 14 }}>
                 {desc}
               </p>
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Products Overview */}
+      <section id="products" style={{ marginTop: 48, marginBottom: 56, background: 'var(--ivory)', padding: '32px', borderRadius: 16 }}>
+        <h2 style={{ fontSize: 'clamp(26px, 3.2vw, 34px)', marginBottom: 24, textAlign: 'center' }}>
+          Our Product Collection
+        </h2>
+        
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 20 }}>
+          <div>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--crimson)', marginBottom: 12 }}>Coffee Collection</h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: 14, color: 'var(--muted)', lineHeight: 1.8 }}>
+              <li>• Normal Coffee Powder</li>
+              <li>• Sukku Coffee Powder</li>
+              <li>• Masala Coffee Powder</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--crimson)', marginBottom: 12 }}>Spice Collection</h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: 14, color: 'var(--muted)', lineHeight: 1.8 }}>
+              <li>• Chilli Powder</li>
+              <li>• Turmeric Powder</li>
+              <li>• Curry Masala Powder</li>
+              <li>• Jaffna Taste Curry Powder</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--crimson)', marginBottom: 12 }}>Traditional Products</h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: 14, color: 'var(--muted)', lineHeight: 1.8 }}>
+              <li>• Thiriposa Powder</li>
+              <li>• Rice Flour</li>
+              <li>• Vadagam</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--crimson)', marginBottom: 12 }}>Homemade Specialities</h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: 14, color: 'var(--muted)', lineHeight: 1.8 }}>
+              <li>• Homemade Pickles</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section style={{ textAlign: 'center', padding: '32px', background: 'var(--mahogany)', color: 'var(--text-light)', borderRadius: 16 }}>
+        <h2 style={{ fontSize: 'clamp(26px, 3.2vw, 34px)', marginBottom: 16, color: 'var(--gold)' }}>
+          Bringing Homemade Goodness to Your Home
+        </h2>
+        <p style={{ fontSize: 15.5, lineHeight: 1.7, maxWidth: '600px', margin: '0 auto 24px', color: 'var(--text-light-muted)' }}>
+          Whether you enjoy a warm cup of coffee, prepare a traditional Sri Lankan meal or love homemade pickles, KAILASH has something special for your kitchen.
+        </p>
+        <p style={{ fontSize: 15.5, lineHeight: 1.7, maxWidth: '600px', margin: '0 auto 24px', color: 'var(--text-light-muted)' }}>
+          Thank you for supporting our homemade business and being part of our journey.
+        </p>
+        <Link className="btn-cream" href="/shop">
+          Shop Now →
+        </Link>
       </section>
     </div>
   );
