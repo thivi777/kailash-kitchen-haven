@@ -236,8 +236,8 @@ export default function Home() {
 
             <div className="story-photo-wrap">
               <img
-                src="/images/farm-harvest.jpg"
-                alt="Sri Lankan spice garden harvest in Matale"
+                src="/images/Arranging_vadagam_in_ceramic_bowl_fc72753a.jpg"
+                alt="KAILASH homemade products arrangement"
               />
             </div>
           </div>
