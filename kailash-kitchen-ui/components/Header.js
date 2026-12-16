@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: '/shop', label: 'shop' },
   { href: '/categories', label: 'categories', chevron: true },
   { href: '/recipes', label: 'recipes' },
+  { href: '/language', label: 'language' },
   { href: '/about', label: 'about' },
 ];
 
@@ -117,41 +118,6 @@ export default function Header() {
                         >
                           View All Categories
                         </Link>
-                        <div style={{ padding: '8px 16px', fontSize: 12, color: 'var(--text-light-muted)' }}>
-                          Language:
-                        </div>
-                        <button
-                          onClick={() => switchLanguage('en')}
-                          style={{
-                            width: '100%',
-                            background: language === 'en' ? 'rgba(255,215,0,0.2)' : 'transparent',
-                            border: 'none',
-                            padding: '8px 16px',
-                            color: 'var(--text-light)',
-                            cursor: 'pointer',
-                            textAlign: 'left',
-                            fontSize: 13,
-                            fontWeight: language === 'en' ? 600 : 400,
-                          }}
-                        >
-                          🇬🇧 English
-                        </button>
-                        <button
-                          onClick={() => switchLanguage('ta')}
-                          style={{
-                            width: '100%',
-                            background: language === 'ta' ? 'rgba(255,215,0,0.2)' : 'transparent',
-                            border: 'none',
-                            padding: '8px 16px',
-                            color: 'var(--text-light)',
-                            cursor: 'pointer',
-                            textAlign: 'left',
-                            fontSize: 13,
-                            fontWeight: language === 'ta' ? 600 : 400,
-                          }}
-                        >
-                          🇱🇰 Tamil
-                        </button>
                       </div>
                     )}
                   </div>
