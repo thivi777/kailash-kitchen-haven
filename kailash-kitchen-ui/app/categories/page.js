@@ -6,17 +6,21 @@ import { CATS, CAT_NOTES, PRODUCTS } from '@/lib/data';
 import { useLanguage, translations } from '@/context/LanguageContext';
 
 export default function Categories() {
-  const { language } = useLanguage();
-  const t = (key) => translations[language][key] || translations.en[key];
+  const { language, mounted } = useLanguage();
+  const t = (key) => {
+    if (!mounted) return translations.en[key] || '';
+    return translations[language]?.[key] || translations.en[key] || '';
+  };
+
   return (
     <div className="wrap">
       <div className="crumb">
         <Link href="/">Home</Link> / <span>Categories</span>
       </div>
-      <span className="eyebrow">Curated Families</span>
-      <h1 style={{ fontSize: 'clamp(30px, 4vw, 44px)' }}>Browse by category</h1>
+      <span className="eyebrow">{t('categoriesEyebrow')}</span>
+      <h1 style={{ fontSize: 'clamp(30px, 4vw, 44px)' }}>{t('categoriesTitle')}</h1>
       <p className="sub">
-        Pure whole spices, vibrant single-origin powders, and house-roasted blends for every kitchen.
+        {t('categoriesDesc')}
       </p>
       <div className="grid-4">
         {CATS.map((c) => {
@@ -49,7 +53,7 @@ export default function Categories() {
                 <p style={{ margin: 0, fontSize: 13.5, color: 'var(--muted)' }}>{t(`cat_${c}`)}</p>
                 <div className="row" style={{ marginTop: 'auto', paddingTop: 10, fontSize: 13.5, fontWeight: 600 }}>
                   <span style={{ color: 'var(--muted)' }}>
-                    {items.length} product{items.length === 1 ? '' : 's'}
+                    {items.length} {t('products')}{items.length === 1 ? '' : 's'}
                   </span>
                   <span style={{ color: 'var(--crimson)' }}>Browse →</span>
                 </div>

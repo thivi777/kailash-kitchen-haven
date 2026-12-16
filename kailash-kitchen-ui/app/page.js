@@ -156,7 +156,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Explore Our Product Collection (Cream, All Products Grid) */}
+      {/* 2. Explore Our Product Collection (Cream, All Products Grid) - MOVED TO FRONT */}
       <section className="section-cream">
         <div className="container">
           <div className="section-head-center">
@@ -182,7 +182,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* 3. Best Sellers (Dark Mahogany, 4 Cards) */}
       <section className="section-mahogany">
         <div className="container">

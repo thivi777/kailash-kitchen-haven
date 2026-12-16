@@ -110,8 +110,11 @@ export const translations = {
     'pairsWellWith': 'Pairs Well',
     'with': 'With',
     'browseAllSpices': 'Browse all spices →',
-  },
-  ta: {
+    // Categories Page (English)
+    'categoriesEyebrow': 'Curated Families',
+    'categoriesTitle': 'Browse by category',
+    'categoriesDesc': 'Pure whole spices, vibrant single-origin powders, and house-roasted blends for every kitchen.',
+    'products': 'products',
     home: 'முகப்பு',
     shop: 'கடை',
     categories: 'வகைகள்',
@@ -215,8 +218,13 @@ export const translations = {
     'pairsWellWith': 'நன்றாக இணைக்க',
     'with': 'உடன்',
     'browseAllSpices': 'அனைத்து மசாலாக்களை உலாவவும் →',
-
-export function LanguageProvider({ children }) {
+    // Categories Page (Tamil)
+    'categoriesEyebrow': 'தேர்ந்தெடுக்கப்பட்ட குடும்பங்கள்',
+    'categoriesTitle': 'வகையின் மூலம் உலாவவும்',
+    'categoriesDesc': 'தூய முழு மசாலாக்கள், ஜீவன்த ஒற்றை-தோற்றம் பொடிகள், மற்றும் வீட்டுப் வறுத்த கலவைகள் ஒவ்வொரு சமையலறைக்கும்।',
+    'products': 'பொருட்கள்',
+  },
+};
   const [language, setLanguage] = useState('en');
   const [mounted, setMounted] = useState(false);
 
